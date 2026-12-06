@@ -39,7 +39,7 @@ simplesmente não existe neste projeto.
 | Navegador | CSP restritiva via `<meta>`; sem script/fonte/imagem de terceiros em runtime (fontes auto-hospedadas); sem `eval` |
 | Dependências | Lockfile versionado; Dependabot (npm + Actions); `npm audit` no CI; Trivy (HIGH/CRITICAL) no CI; Semgrep (SAST) no CI |
 | Segredos | Nenhum segredo existe no projeto; Gitleaks com varredura de histórico completo no CI (bloqueante) |
-| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima |
+| Pipeline | CI com checkout de profundidade total (para o Gitleaks); deploy do Pages só via workflow com permissão mínima; branch `main` protegida (status checks obrigatórios do CI — lint+testes+build, Gitleaks, Trivy, Semgrep, CodeQL — sem exigência de PR; force-push e deleção bloqueados) |
 | Privacidade | Sem analytics, sem rastreador; sem coleta de dados; simulação ao vivo usa só os dados fictícios e é rotulada como tal |
 | Dados | Cenário fictício declarado no JSON, no site e no README; a v2 (importar o próprio cenário) reutiliza o mesmo `validateScenario` |
 | Acessibilidade | Todo o conteúdo do 3D existe em tabelas HTML; risco nunca é comunicado só por cor (rótulo textual + valor); skip link; foco visível; `prefers-reduced-motion` |
