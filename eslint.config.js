@@ -1,9 +1,12 @@
 import js from '@eslint/js';
 
 export default [
+  // Ignora globais: objeto só com `ignores` (se misturado com outras
+  // chaves, o ESLint não o trata como ignore global e passa a lintar
+  // o dist/ gerado pelo build).
+  { ignores: ['dist/**', 'node_modules/**'] },
   js.configs.recommended,
   {
-    ignores: ['dist/**', 'node_modules/**'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
