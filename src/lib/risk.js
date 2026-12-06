@@ -5,10 +5,10 @@
 
 /** Faixas de risco (0–100) → severidade. */
 export const SEVERITY_BANDS = [
-  { max: 39, key: 'low', label: 'Baixo', color: '#2ECC71' },
-  { max: 59, key: 'medium', label: 'Médio', color: '#FFB020' },
-  { max: 79, key: 'high', label: 'Alto', color: '#FF7A1A' },
-  { max: 100, key: 'critical', label: 'Crítico', color: '#FF4D4D' },
+  { max: 39, key: 'low', label: 'Baixo', color: '#A78BFA' },
+  { max: 59, key: 'medium', label: 'Médio', color: '#E879F9' },
+  { max: 79, key: 'high', label: 'Alto', color: '#C026D3' },
+  { max: 100, key: 'critical', label: 'Crítico', color: '#E11D48' },
 ];
 
 export function severityForRisk(risk) {

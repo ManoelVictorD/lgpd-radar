@@ -4,7 +4,7 @@
  * A lógica de risco vive em src/lib/risk.js e é testada; aqui fica a
  * apresentação (cena 3D, painéis, lista ranqueada, tabelas).
  */
-import '@fontsource/montserrat/800.css';
+import '@fontsource/space-grotesk/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
@@ -174,20 +174,20 @@ function renderCharts() {
   const distChart = echarts.init($('grafico-distribuicao'));
   distChart.setOption({
     backgroundColor: 'transparent',
-    textStyle: { color: '#e8eef5', fontFamily: 'Inter, sans-serif' },
-    title: { text: 'Sistemas por faixa de risco', textStyle: { color: '#e8eef5', fontSize: 14 } },
+    textStyle: { color: '#F5F3FF', fontFamily: 'Inter, sans-serif' },
+    title: { text: 'Sistemas por faixa de risco', textStyle: { color: '#F5F3FF', fontSize: 14 } },
     tooltip: { trigger: 'axis' },
     xAxis: { type: 'category', data: ['Baixo', 'Médio', 'Alto', 'Crítico'] },
     yAxis: { type: 'value', minInterval: 1 },
     series: [{
       type: 'bar',
       data: [
-        { value: dist.low, itemStyle: { color: '#2ECC71' } },
-        { value: dist.medium, itemStyle: { color: '#FFB020' } },
-        { value: dist.high, itemStyle: { color: '#FF7A1A' } },
-        { value: dist.critical, itemStyle: { color: '#FF4D4D' } },
+        { value: dist.low, itemStyle: { color: '#A78BFA' } },
+        { value: dist.medium, itemStyle: { color: '#E879F9' } },
+        { value: dist.high, itemStyle: { color: '#C026D3' } },
+        { value: dist.critical, itemStyle: { color: '#E11D48' } },
       ],
-      label: { show: true, position: 'top', color: '#e8eef5' },
+      label: { show: true, position: 'top', color: '#F5F3FF' },
     }],
   });
 
@@ -196,12 +196,12 @@ function renderCharts() {
   const artChart = echarts.init($('grafico-artigos'));
   artChart.setOption({
     backgroundColor: 'transparent',
-    textStyle: { color: '#e8eef5', fontFamily: 'Inter, sans-serif' },
-    title: { text: 'Achados por artigo da LGPD', textStyle: { color: '#e8eef5', fontSize: 14 } },
+    textStyle: { color: '#F5F3FF', fontFamily: 'Inter, sans-serif' },
+    title: { text: 'Achados por artigo da LGPD', textStyle: { color: '#F5F3FF', fontSize: 14 } },
     tooltip: { trigger: 'axis' },
     xAxis: { type: 'category', data: articles.map(([a]) => a) },
     yAxis: { type: 'value', minInterval: 1 },
-    series: [{ type: 'bar', data: articles.map(([, v]) => v), itemStyle: { color: '#00D4B8' }, label: { show: true, position: 'top', color: '#e8eef5' } }],
+    series: [{ type: 'bar', data: articles.map(([, v]) => v), itemStyle: { color: '#8B5CF6' }, label: { show: true, position: 'top', color: '#F5F3FF' } }],
   });
 
   window.addEventListener('resize', () => {
@@ -226,15 +226,15 @@ function makeLabelSprite(text) {
   canvas.width = 512;
   canvas.height = 96;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = 'rgba(10, 22, 40, 0.72)';
+  ctx.fillStyle = 'rgba(30, 27, 75, 0.82)';
   ctx.beginPath();
   ctx.roundRect(6, 14, 500, 68, 16);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(0, 212, 184, 0.55)';
+  ctx.strokeStyle = 'rgba(139, 92, 246, 0.65)';
   ctx.lineWidth = 2;
   ctx.stroke();
-  ctx.fillStyle = '#e8eef5';
-  ctx.font = '700 34px Montserrat, Inter, sans-serif';
+  ctx.fillStyle = '#F5F3FF';
+  ctx.font = '700 34px "Space Grotesk", Inter, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 256, 50);
@@ -254,11 +254,11 @@ function initGalaxy() {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setClearColor(0x050b14, 1);
+  renderer.setClearColor(0x1e1b4b, 1);
   container.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x050b14, 0.0016);
+  scene.fog = new THREE.FogExp2(0x1e1b4b, 0.0016);
   camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 2000);
   camera.position.set(0, 90, 260);
 
@@ -286,13 +286,13 @@ function initGalaxy() {
   }
   const starGeometry = new THREE.BufferGeometry();
   starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  galaxyGroup.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0x8fa8c8, size: 1.4, sizeAttenuation: true })));
+  galaxyGroup.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xc4b5fd, size: 1.4, sizeAttenuation: true })));
 
   // Núcleo: anéis orbitais discretos (guia visual, sem dado).
   for (const radius of [60, 120, 180]) {
     const ring = new THREE.Mesh(
       new THREE.RingGeometry(radius - 0.4, radius + 0.4, 128),
-      new THREE.MeshBasicMaterial({ color: 0x1d3a5c, side: THREE.DoubleSide, transparent: true, opacity: 0.5 }),
+      new THREE.MeshBasicMaterial({ color: 0x6d28d9, side: THREE.DoubleSide, transparent: true, opacity: 0.5 }),
     );
     ring.rotation.x = Math.PI / 2;
     galaxyGroup.add(ring);
@@ -301,12 +301,12 @@ function initGalaxy() {
   // Arestas (fluxos de dados).
   const linePositions = [];
   const lineColors = [];
-  const teal = new THREE.Color(0x00d4b8);
+  const violet = new THREE.Color(0x8b5cf6);
   for (const edge of edges) {
     const a = positions[edge.source];
     const b = positions[edge.target];
     linePositions.push(a.x, a.y, a.z, b.x, b.y, b.z);
-    lineColors.push(teal.r, teal.g, teal.b, teal.r, teal.g, teal.b);
+    lineColors.push(violet.r, violet.g, violet.b, violet.r, violet.g, violet.b);
   }
   const lineGeometry = new THREE.BufferGeometry();
   lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
@@ -322,7 +322,7 @@ function initGalaxy() {
   flowState = edges.map((edge) => ({ edge, t: Math.random() }));
   const dotGeometry = new THREE.BufferGeometry();
   dotGeometry.setAttribute('position', new THREE.BufferAttribute(dotPositions, 3));
-  flowDots = new THREE.Points(dotGeometry, new THREE.PointsMaterial({ color: 0xffb020, size: 3.2 }));
+  flowDots = new THREE.Points(dotGeometry, new THREE.PointsMaterial({ color: 0xd946ef, size: 3.2 }));
   galaxyGroup.add(flowDots);
 
   // Nós.
@@ -355,9 +355,9 @@ function initGalaxy() {
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
   keyLight.position.set(120, 200, 120);
   scene.add(keyLight);
-  const tealLight = new THREE.PointLight(0x00d4b8, 800, 400);
-  tealLight.position.set(0, 40, 0);
-  scene.add(tealLight);
+  const violetLight = new THREE.PointLight(0x8b5cf6, 800, 400);
+  violetLight.position.set(0, 40, 0);
+  scene.add(violetLight);
 
   clock = new THREE.Clock();
   const raycaster = new THREE.Raycaster();

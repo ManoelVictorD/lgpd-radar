@@ -1,20 +1,24 @@
-/* Identidade visual: navy #0A1628, teal #00D4B8, âmbar #FFB020.
-   Tipografia: Montserrat ExtraBold (títulos) + Inter (texto). */
+/* Identidade visual: Observatório / carta celeste.
+   Paleta: violeta profundo #1E1B4B / #2E1065, violeta elétrico #8B5CF6,
+   magenta #D946EF, branco estelar #F5F3FF, lavanda #C4B5FD.
+   Tipografia: Space Grotesk (títulos) + Inter (texto) + mono (dados e níveis de risco). */
 
 :root {
-  --navy: #0a1628;
-  --navy-2: #0e2138;
-  --navy-3: #122c4a;
-  --teal: #00d4b8;
-  --amber: #ffb020;
-  --orange: #ff7a1a;
-  --red: #ff4d4d;
-  --green: #2ecc71;
-  --text: #e8eef5;
-  --muted: #9fb0c3;
-  --border: #22374f;
-  --card: #0e2138;
+  --fundo: #1e1b4b;
+  --fundo-2: #2e1065;
+  --fundo-3: #4c1d95;
+  --violeta: #8b5cf6;
+  --violeta-claro: #a78bfa;
+  --magenta: #d946ef;
+  --rosa: #e879f9;
+  --lavanda: #c4b5fd;
+  --texto: #f5f3ff;
+  --muted: #c4b5fd;
+  --border: #6d28d9;
+  --card: #2e1065;
+  --botao: #7c3aed;
   --radius: 14px;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 * { box-sizing: border-box; }
@@ -23,16 +27,16 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--navy);
-  color: var(--text);
+  background: var(--fundo);
+  color: var(--texto);
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.6;
 }
 
 h1, h2, h3 {
-  font-family: Montserrat, Inter, system-ui, sans-serif;
-  font-weight: 800;
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   line-height: 1.2;
@@ -42,9 +46,9 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0.2rem 0 0.5rem; }
 h2 { font-size: 1.35rem; margin: 0 0 0.25rem; }
 h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; text-transform: none; letter-spacing: 0; }
 
-a { color: var(--teal); }
+a { color: var(--lavanda); }
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--rosa);
   outline-offset: 2px;
 }
 
@@ -52,8 +56,8 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--amber);
-  color: var(--navy);
+  background: var(--rosa);
+  color: var(--fundo);
   padding: 0.6rem 1rem;
   font-weight: 700;
   z-index: 100;
@@ -61,7 +65,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .skip-link:focus { left: 0.5rem; top: 0.5rem; }
 
 .topo {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #0b2b33 100%);
+  background: linear-gradient(135deg, var(--fundo) 0%, var(--fundo-2) 60%, var(--fundo-3) 100%);
   border-bottom: 1px solid var(--border);
   padding: 2.5rem 1rem 2rem;
 }
@@ -75,7 +79,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
   align-items: flex-end;
 }
 .eyebrow {
-  color: var(--teal);
+  color: var(--rosa);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -87,13 +91,13 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 .resumo {
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--amber);
+  border-left: 4px solid var(--magenta);
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   min-width: 260px;
 }
 .resumo-rotulo { margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-.resumo-valor { margin: 0.2rem 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 2rem; }
+.resumo-valor { margin: 0.2rem 0; font-family: var(--mono); font-weight: 700; font-size: 2rem; }
 .resumo-texto { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 main { max-width: 1200px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
@@ -111,7 +115,7 @@ section { margin-bottom: 2.5rem; }
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
 }
-.kpi-valor { margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 1.9rem; color: var(--teal); }
+.kpi-valor { margin: 0; font-family: var(--mono); font-weight: 700; font-size: 1.9rem; color: var(--lavanda); }
 .kpi-rotulo { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 .secao-cabecalho p { color: var(--muted); margin: 0.25rem 0 1rem; max-width: 75ch; }
@@ -127,7 +131,7 @@ section { margin-bottom: 2.5rem; }
 }
 
 .galaxia-wrap {
-  background: #050b14;
+  background: #1e1b4b;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -147,15 +151,15 @@ section { margin-bottom: 2.5rem; }
 }
 .galaxia-controles label { display: flex; align-items: center; gap: 0.4rem; }
 .galaxia-controles select, .galaxia-controles button {
-  background: var(--navy-3);
-  color: var(--text);
+  background: var(--fundo-3);
+  color: var(--texto);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.45rem 0.7rem;
   font: inherit;
   cursor: pointer;
 }
-.galaxia-controles button:hover { border-color: var(--teal); }
+.galaxia-controles button:hover { border-color: var(--violeta); background: var(--botao); }
 .galaxia-aviso { padding: 0 1rem 0.4rem; color: var(--muted); font-size: 0.9rem; margin: 0; }
 
 .legenda {
@@ -183,26 +187,26 @@ section { margin-bottom: 2.5rem; }
 .detalhe .risco-barra {
   height: 10px;
   border-radius: 5px;
-  background: var(--navy-3);
+  background: var(--fundo-3);
   overflow: hidden;
   margin: 0.4rem 0 0.75rem;
 }
 .detalhe .risco-barra > span { display: block; height: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 1rem; padding: 0; list-style: none; }
 .chips li {
-  background: var(--navy-3);
+  background: var(--fundo-3);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.15rem 0.65rem;
   font-size: 0.85rem;
 }
 .detalhe .achado {
-  border-left: 3px solid var(--amber);
+  border-left: 3px solid var(--magenta);
   padding: 0.5rem 0 0.5rem 0.75rem;
   margin-bottom: 1rem;
 }
 .detalhe .achado p { margin: 0.25rem 0; }
-.detalhe .achado .artigo { color: var(--teal); font-weight: 700; }
+.detalhe .achado .artigo { color: var(--lavanda); font-weight: 700; }
 .detalhe .fluxo { color: var(--muted); font-size: 0.92rem; }
 
 .duas-colunas {
@@ -222,31 +226,32 @@ section { margin-bottom: 2.5rem; }
   width: 100%;
   text-align: left;
   background: var(--card);
-  color: var(--text);
+  color: var(--texto);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.85rem 1rem;
   font: inherit;
   cursor: pointer;
 }
-.ranking li button:hover, .ranking li button[aria-current="true"] { border-color: var(--teal); }
+.ranking li button:hover, .ranking li button[aria-current="true"] { border-color: var(--violeta); }
 .ranking .pos {
-  font-family: Montserrat, sans-serif;
-  font-weight: 800;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
   font-size: 1.25rem;
-  color: var(--amber);
+  color: var(--rosa);
   min-width: 2ch;
 }
 .ranking .titulo { font-weight: 700; }
 .ranking .meta { color: var(--muted); font-size: 0.88rem; }
 .ranking .pontos {
-  font-family: Montserrat, sans-serif;
-  font-weight: 800;
-  color: var(--teal);
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--lavanda);
   white-space: nowrap;
 }
 .badge {
   display: inline-block;
+  font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -254,12 +259,11 @@ section { margin-bottom: 2.5rem; }
   border-radius: 999px;
   padding: 0.1rem 0.55rem;
   margin-left: 0.4rem;
-  color: var(--navy);
 }
-.badge.critical { background: var(--red); }
-.badge.high { background: var(--orange); }
-.badge.medium { background: var(--amber); }
-.badge.low { background: var(--green); }
+.badge.critical { background: #e11d48; color: #ffffff; }
+.badge.high { background: #c026d3; color: #ffffff; }
+.badge.medium { background: #e879f9; color: #1e1b4b; }
+.badge.low { background: #a78bfa; color: #1e1b4b; }
 
 .grafico {
   background: var(--card);
@@ -278,21 +282,21 @@ section { margin-bottom: 2.5rem; }
   padding: 0.6rem 0.9rem;
   font-size: 0.95rem;
 }
-.feed time { color: var(--teal); font-weight: 700; margin-right: 0.5rem; }
+.feed time { color: var(--rosa); font-family: var(--mono); font-weight: 700; margin-right: 0.5rem; }
 
 .tabela-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 0.95rem; }
-caption { text-align: left; padding: 0.75rem 1rem; color: var(--muted); font-size: 0.9rem; background: var(--navy-2); }
+caption { text-align: left; padding: 0.75rem 1rem; color: var(--muted); font-size: 0.9rem; background: var(--fundo-2); }
 th, td { text-align: left; padding: 0.6rem 0.9rem; border-top: 1px solid var(--border); vertical-align: top; }
-th { background: var(--navy-2); font-family: Montserrat, sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
-tbody tr:hover { background: var(--navy-3); }
+th { background: var(--fundo-2); font-family: "Space Grotesk", sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tbody tr:hover { background: var(--fundo-3); }
 
 .metodo { display: grid; gap: 0.6rem; padding-left: 1.25rem; }
-.metodo li::marker { color: var(--teal); font-weight: 800; }
+.metodo li::marker { color: var(--magenta); font-weight: 700; }
 
 .aviso-legal {
   background: var(--card);
-  border: 1px solid var(--amber);
+  border: 1px solid var(--magenta);
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   margin-top: 1.5rem;
