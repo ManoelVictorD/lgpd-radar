@@ -81,9 +81,17 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 - A "simulação ao vivo" é uma simulação com dados fictícios, rotulada como tal — não há dados reais fluindo.
 - O layout de força é aproximado: as posições dos nós variam a cada carregamento.
 
-## Próximos passos
+## Próximos passos / Roadmap
 
-Ver a seção "Próximos passos / Roadmap" em [`docs/architecture.md`](docs/architecture.md) — importar o próprio cenário, linha do tempo de correção, exportar relatório, modo apresentação.
+### v2 — expansões planejadas (não prometidas)
+
+- **Importar o próprio cenário** — carregar um JSON/CSV do usuário (validação com o mesmo `validateScenario`, tudo no navegador, nada enviado).
+- **Linha do tempo** — simular a evolução do risco ao corrigir achados (marcar achado como corrigido → risco do nó cai → galáxia muda).
+- **Comparar cenários** — lado a lado "antes/depois" da adequação.
+- **Exportar relatório** — gerar um PDF/HTML do diagnóstico a partir da lista ranqueada (base para a entrega de consultoria).
+- **Modo apresentação** — câmera guiada que percorre os nós críticos em sequência (scrollytelling), com narração dos achados.
+
+Detalhes em [`docs/architecture.md`](docs/architecture.md).
 
 ## Licença
 
