@@ -8,7 +8,9 @@ dados exibidos são **sintéticos e fictícios** (`public/data/scenario.json`).
 
 ## Como reportar uma vulnerabilidade
 
-Abra uma issue privada ou envie e-mail para **victorduarterabelo@gmail.com**
+**Não abra uma issue pública** com detalhes da falha. Reporte de forma privada
+em [GitHub Security Advisories](https://github.com/ManoelVictorD/lgpd-radar/security/advisories/new)
+("Report a vulnerability") ou envie e-mail para **victorduarterabelo@gmail.com**
 com o assunto `[lgpd-radar] SECURITY`. Descreva o problema, os passos para
 reproduzir e o impacto estimado. Não divulgue a vulnerabilidade em público
 antes de uma correção.
