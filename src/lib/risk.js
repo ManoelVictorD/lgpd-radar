@@ -1,0 +1,113 @@
+/**
+ * Lógica pura de risco LGPD — sem dependência de DOM ou de Three.js.
+ * Tudo aqui é testado em `tests/risk.test.js`.
+ */
+
+/** Faixas de risco (0–100) → severidade. */
+export const SEVERITY_BANDS = [
+  { max: 39, key: 'low', label: 'Baixo', color: '#2ECC71' },
+  { max: 59, key: 'medium', label: 'Médio', color: '#FFB020' },
+  { max: 79, key: 'high', label: 'Alto', color: '#FF7A1A' },
+  { max: 100, key: 'critical', label: 'Crítico', color: '#FF4D4D' },
+];
+
+export function severityForRisk(risk) {
+  const value = clampRisk(risk);
+  return SEVERITY_BANDS.find((band) => value <= band.max);
+}
+
+export function clampRisk(risk) {
+  if (typeof risk !== 'number' || Number.isNaN(risk)) return 0;
+  return Math.max(0, Math.min(100, Math.round(risk)));
+}
+
+/** Peso de cada severidade de achado no cálculo de prioridade. */
+export const SEVERITY_WEIGHTS = { critical: 4, high: 3, medium: 2, low: 1 };
+
+/**
+ * Prioridade de correção de um achado (0–100).
+ * Severidade pesa mais, impacto em seguida; esforço alto reduz a prioridade.
+ * Fórmula documentada — mudar aqui exige atualizar os testes e o README.
+ */
+export function priorityScore(finding) {
+  const weight = SEVERITY_WEIGHTS[finding.severity] ?? 1;
+  const impact = clampInt(finding.impact, 1, 5);
+  const effort = clampInt(finding.effort, 1, 5);
+  const raw = weight * 20 + impact * 8 - effort * 4;
+  return Math.max(0, Math.min(100, raw));
+}
+
+function clampInt(value, min, max) {
+  if (typeof value !== 'number' || Number.isNaN(value)) return min;
+  return Math.max(min, Math.min(max, Math.round(value)));
+}
+
+/** Ordena achados do mais urgente para o menos urgente (estável, por id). */
+export function rankFindings(findings) {
+  return [...findings]
+    .map((finding) => ({ ...finding, priority: priorityScore(finding) }))
+    .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
+}
+
+/** Risco geral do cenário: média ponderada pelo nº de achados do nó. */
+export function overallRisk(nodes, findings) {
+  if (!nodes.length) return 0;
+  const findingsByNode = countFindingsByNode(findings);
+  let weighted = 0;
+  let weightSum = 0;
+  for (const node of nodes) {
+    const weight = 1 + (findingsByNode[node.id] ?? 0);
+    weighted += clampRisk(node.risk) * weight;
+    weightSum += weight;
+  }
+  return Math.round(weighted / weightSum);
+}
+
+export function countFindingsByNode(findings) {
+  const counts = {};
+  for (const finding of findings) {
+    counts[finding.nodeId] = (counts[finding.nodeId] ?? 0) + 1;
+  }
+  return counts;
+}
+
+/** Distribuição de nós por faixa de severidade. */
+export function riskDistribution(nodes) {
+  const dist = { low: 0, medium: 0, high: 0, critical: 0 };
+  for (const node of nodes) {
+    dist[severityForRisk(node.risk).key] += 1;
+  }
+  return dist;
+}
+
+/** Contagem de achados por artigo da LGPD. */
+export function findingsByArticle(findings) {
+  const counts = {};
+  for (const finding of findings) {
+    counts[finding.article] = (counts[finding.article] ?? 0) + 1;
+  }
+  return counts;
+}
+
+/** Resumo em linguagem simples para o cabeçalho do painel. */
+export function riskSummary(nodes, findings) {
+  const overall = overallRisk(nodes, findings);
+  const band = severityForRisk(overall);
+  const criticalNodes = nodes.filter((n) => clampRisk(n.risk) >= 80).length;
+  return {
+    overall,
+    band: band.label,
+    color: band.color,
+    criticalNodes,
+    totalNodes: nodes.length,
+    totalFindings: findings.length,
+    headline:
+      overall >= 80
+        ? 'Risco crítico: há pontos que precisam de ação imediata.'
+        : overall >= 60
+          ? 'Risco alto: há achados importantes para corrigir nesta semana.'
+          : overall >= 40
+            ? 'Risco moderado: a base está no caminho, mas há pontos a ajustar.'
+            : 'Risco baixo: cenário sob controle — mantenha a rotina.',
+  };
+}

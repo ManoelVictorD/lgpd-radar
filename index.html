@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Radar de risco LGPD — galáxia 3D navegável de sistemas, fluxos de dados pessoais e achados de uma PME fictícia. Veja onde está o risco e o que corrigir primeiro." />
+  <meta name="theme-color" content="#0A1628" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>LGPD Radar — Galáxia de risco de dados pessoais</title>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo-inner">
+      <div>
+        <p class="eyebrow">Radar de risco LGPD · PME fictícia · dados sintéticos</p>
+        <h1>LGPD Radar</h1>
+        <p class="subtitulo">A galáxia de dados pessoais da sua empresa — onde os dados estão, para onde fluem e o que corrigir primeiro.</p>
+      </div>
+      <div class="resumo" id="resumo" aria-live="polite">
+        <p class="resumo-rotulo">Risco geral</p>
+        <p class="resumo-valor" id="resumo-valor">—</p>
+        <p class="resumo-texto" id="resumo-texto">Carregando cenário…</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="kpis" aria-label="Indicadores principais">
+      <article class="kpi"><p class="kpi-valor" id="kpi-sistemas">—</p><p class="kpi-rotulo">Sistemas e fontes</p></article>
+      <article class="kpi"><p class="kpi-valor" id="kpi-fluxos">—</p><p class="kpi-rotulo">Fluxos de dados</p></article>
+      <article class="kpi"><p class="kpi-valor" id="kpi-achados">—</p><p class="kpi-rotulo">Achados</p></article>
+      <article class="kpi"><p class="kpi-valor" id="kpi-criticos">—</p><p class="kpi-rotulo">Sistemas críticos</p></article>
+      <article class="kpi"><p class="kpi-valor" id="kpi-artigos">—</p><p class="kpi-rotulo">Artigos da LGPD citados</p></article>
+    </section>
+
+    <section class="galaxia-secao" aria-labelledby="titulo-galaxia">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-galaxia">Galáxia de risco</h2>
+        <p>Cada esfera é um sistema ou fonte de dados pessoais. <strong>Tamanho e cor = risco</strong>. Cada linha é um fluxo de dados. Arraste para orbitar, use a roda para zoom e <strong>clique num nó</strong> para ver o detalhe.</p>
+      </div>
+
+      <div class="galaxia-layout">
+        <div class="galaxia-wrap">
+          <div id="galaxia" role="img" aria-label="Grafo 3D dos sistemas e fluxos de dados pessoais. Use a lista ranqueada e as tabelas abaixo como alternativa em texto." tabindex="0"></div>
+          <div class="galaxia-controles" role="group" aria-label="Controles da galáxia">
+            <label for="filtro-categoria">Categoria
+              <select id="filtro-categoria">
+                <option value="">Todas</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="filtro-criticos" /> Só críticos e altos</label>
+            <button type="button" id="btn-recentralizar">Recentralizar</button>
+            <button type="button" id="btn-rotacao" aria-pressed="true">Pausar rotação</button>
+          </div>
+          <p class="galaxia-aviso">Simulação ao vivo (dados fictícios): os fluxos pulsam a cada poucos segundos. <span id="ultima-atualizacao">Última atualização: —</span></p>
+          <div class="legenda" aria-label="Legenda de risco">
+            <span><i class="ponto" style="background:#2ECC71"></i>Baixo (0–39)</span>
+            <span><i class="ponto" style="background:#FFB020"></i>Médio (40–59)</span>
+            <span><i class="ponto" style="background:#FF7A1A"></i>Alto (60–79)</span>
+            <span><i class="ponto" style="background:#FF4D4D"></i>Crítico (80–100)</span>
+          </div>
+        </div>
+
+        <aside class="detalhe" id="detalhe" aria-live="polite" aria-label="Detalhe do sistema selecionado">
+          <p class="detalhe-vazio">Clique num nó da galáxia — ou num item da lista ao lado — para ver o achado, o artigo da LGPD e a ação corretiva.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="duas-colunas">
+      <section aria-labelledby="titulo-ranking">
+        <div class="secao-cabecalho">
+          <h2 id="titulo-ranking">O que corrigir primeiro</h2>
+          <p>Lista ranqueada por prioridade: severidade × impacto ÷ esforço. Comece pelo topo.</p>
+        </div>
+        <ol class="ranking" id="ranking"></ol>
+      </section>
+
+      <section aria-labelledby="titulo-paineis">
+        <div class="secao-cabecalho">
+          <h2 id="titulo-paineis">Painéis</h2>
+          <p>Onde o risco se concentra — por severidade e por artigo da LGPD.</p>
+        </div>
+        <div class="grafico" id="grafico-distribuicao" role="img" aria-label="Gráfico de barras: sistemas por faixa de risco"></div>
+        <div class="grafico" id="grafico-artigos" role="img" aria-label="Gráfico de barras: achados por artigo da LGPD"></div>
+      </section>
+    </div>
+
+    <section aria-labelledby="titulo-fluxos">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-fluxos">Fluxos de dados ao vivo (simulação)</h2>
+        <p>Os fluxos mais recentes entre os sistemas. É uma simulação com os dados fictícios do cenário — mostra o padrão, não dados reais.</p>
+      </div>
+      <ul class="feed" id="feed" aria-live="polite"></ul>
+    </section>
+
+    <section aria-labelledby="titulo-tabelas">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-tabelas">Tabelas — alternativa em texto</h2>
+        <p>Todo o conteúdo da galáxia 3D está aqui em tabelas, para leitores de tela e para quem prefere ler os dados.</p>
+      </div>
+      <h3>Sistemas e fontes de dados</h3>
+      <div class="tabela-scroll">
+        <table id="tabela-sistemas">
+          <caption>Sistemas, categoria, responsável, risco e dados pessoais tratados</caption>
+          <thead><tr><th scope="col">Sistema</th><th scope="col">Categoria</th><th scope="col">Responsável</th><th scope="col">Risco</th><th scope="col">Severidade</th><th scope="col">Dados pessoais</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3>Achados e ações corretivas</h3>
+      <div class="tabela-scroll">
+        <table id="tabela-achados">
+          <caption>Achados ranqueados, com artigo da LGPD e ação corretiva</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Achado</th><th scope="col">Sistema</th><th scope="col">Artigo LGPD</th><th scope="col">Severidade</th><th scope="col">Ação corretiva</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-metodo">
+      <div class="secao-cabecalho">
+        <h2 id="titulo-metodo">Como ler este radar</h2>
+      </div>
+      <ol class="metodo">
+        <li><strong>Mapear</strong> — listar onde os dados pessoais vivem e por onde passam.</li>
+        <li><strong>Medir</strong> — dar uma nota de risco (0–100) a cada sistema, a partir dos achados.</li>
+        <li><strong>Priorizar</strong> — ordenar as correções por severidade, impacto e esforço.</li>
+        <li><strong>Agir</strong> — corrigir do topo da lista para baixo e medir de novo.</li>
+      </ol>
+      <p class="aviso-legal">Este é um <strong>demonstrativo com dados fictícios</strong>. Não é consultoria jurídica nem diagnóstico da sua empresa. Para um diagnóstico real, procure um profissional de privacidade — a LGPD exige análise caso a caso.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>LGPD Radar</strong> · Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/lgpd-radar">github.com/ManoelVictorD/lgpd-radar</a></p>
+    <p>Cenário 100% sintético e fictício — nenhum dado real. Código aberto (MIT). Feito com Three.js, D3.js (layout de força) e Apache ECharts.</p>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
