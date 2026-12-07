@@ -30,7 +30,13 @@ export const SEVERITY_WEIGHTS = { critical: 4, high: 3, medium: 2, low: 1 };
  * Fórmula documentada — mudar aqui exige atualizar os testes e o README.
  */
 export function priorityScore(finding) {
-  const weight = SEVERITY_WEIGHTS[finding.severity] ?? 1;
+  // Guarda por propriedade PRÓPRIA: SEVERITY_WEIGHTS['__proto__'] /
+  // ['constructor'] / ['toString'] devolveriam valores herdados (objeto
+  // ou função) pelo `??`, e o peso viraria NaN silencioso. Sem a guarda,
+  // uma severidade fora da lista corrompia a ordenação do ranking.
+  const weight = Object.prototype.hasOwnProperty.call(SEVERITY_WEIGHTS, finding.severity)
+    ? SEVERITY_WEIGHTS[finding.severity]
+    : 1;
   const impact = clampInt(finding.impact, 1, 5);
   const effort = clampInt(finding.effort, 1, 5);
   const raw = weight * 20 + impact * 8 - effort * 4;
@@ -64,7 +70,10 @@ export function overallRisk(nodes, findings) {
 }
 
 export function countFindingsByNode(findings) {
-  const counts = {};
+  // Objeto de protótipo nulo: counts['__proto__'] = 1 precisa criar uma
+  // chave normal — num objeto comum a atribuição some em silêncio (o
+  // achado desaparece da contagem) ou, com objeto, poluiria o protótipo.
+  const counts = Object.create(null);
   for (const finding of findings) {
     counts[finding.nodeId] = (counts[finding.nodeId] ?? 0) + 1;
   }
@@ -82,7 +91,9 @@ export function riskDistribution(nodes) {
 
 /** Contagem de achados por artigo da LGPD. */
 export function findingsByArticle(findings) {
-  const counts = {};
+  // Mesmo motivo de countFindingsByNode: objeto de protótipo nulo para
+  // que um artigo `__proto__` seja contado como chave normal.
+  const counts = Object.create(null);
   for (const finding of findings) {
     counts[finding.article] = (counts[finding.article] ?? 0) + 1;
   }
