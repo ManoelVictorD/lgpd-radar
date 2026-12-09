@@ -37,4 +37,24 @@ export default [
       },
     },
   },
+  // scripts/console-check.mjs (A39) roda no Node 24, não no navegador:
+  // precisa das globais do Node (process, WebSocket nativo, setTimeout).
+  // O console.log é a saída do próprio script — não é log de app.
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        WebSocket: 'readonly',
+        fetch: 'readonly',
+        console: 'readonly',
+        URL: 'readonly',
+      },
+    },
+    rules: {
+      'no-console': 'off',
+    },
+  },
 ];

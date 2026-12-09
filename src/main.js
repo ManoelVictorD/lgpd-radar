@@ -218,7 +218,7 @@ let renderer;
 let scene;
 let camera;
 let controls;
-let clock;
+let timer;
 let galaxyGroup;
 
 function makeLabelSprite(text) {
@@ -359,7 +359,11 @@ function initGalaxy() {
   violetLight.position.set(0, 40, 0);
   scene.add(violetLight);
 
-  clock = new THREE.Clock();
+  // THREE.Timer (three 0.187): o THREE.Clock está depreciado desde a
+  // r167 e emite aviso no console a cada carregamento — o A39 exige
+  // console totalmente silencioso, então o relógio migra para Timer.
+  // Timer.update() precisa ser chamado a cada frame antes de getElapsed().
+  timer = new THREE.Timer();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
   let downAt = null;
@@ -392,7 +396,8 @@ function initGalaxy() {
 
 function animate() {
   requestAnimationFrame(animate);
-  const elapsed = clock.getElapsedTime();
+  timer.update();
+  const elapsed = timer.getElapsed();
   const positions = flowDots.geometry.attributes.position;
 
   // Pulso dos nós críticos + fluxo animado (pausado com reduced motion).
