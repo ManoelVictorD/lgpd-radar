@@ -1,4 +1,3 @@
-HTTP 200 — file README.md (5849 bytes, sha ab336dc8fcebab1d204b7d3a60739dea2a84d7ee):
 # LGPD Radar — Galáxia de risco de dados pessoais
 
 **Radar de risco LGPD/cibersegurança: uma galáxia 3D navegável de sistemas, fluxos de dados e achados — para a pequena empresa enxergar onde está o risco e o que corrigir primeiro.**
@@ -75,7 +74,7 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 - CSP restritiva (`default-src 'self'`); nenhum `innerHTML` com dados do JSON.
 - Gitleaks (histórico completo) + Dependabot + `npm audit` em CI.
 - Nenhum dado pessoal real — cenário 100% fictício. Ver [`SECURITY.md`](SECURITY.md).
-- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Limites honestos
 
@@ -98,4 +97,3 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
-

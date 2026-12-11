@@ -1,4 +1,3 @@
-HTTP 200 — file docs/THREAT-MODEL.md (7855 bytes, sha fd6c687bf59d3245cb9298f26bc813033d61e8e0):
 # Modelo de ameaça — LGPD Radar
 
 > Método: ativos → atacantes → controles. Revisar a cada mudança de escopo.
@@ -44,10 +43,6 @@ simplesmente não existe neste projeto.
 | Privacidade | Sem analytics, sem rastreador; sem coleta de dados; simulação ao vivo usa só os dados fictícios e é rotulada como tal |
 | Dados | Cenário fictício declarado no JSON, no site e no README; a v2 (importar o próprio cenário) reutiliza o mesmo `validateScenario` |
 | Acessibilidade | Todo o conteúdo do 3D existe em tabelas HTML; risco nunca é comunicado só por cor (rótulo textual + valor); skip link; foco visível; `prefers-reduced-motion` |
-
-### Sondagem silenciosa do repositório — canary token (A49)
-
-- **A49 (canary tokens):** PLANTADA 11/12 — URL: https://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se a URL for acessada, um alerta vai para o e-mail de monitoramento.
 
 ## Riscos aceitos (registrados, não ignorados)
 
@@ -112,4 +107,3 @@ ressalva documentada abaixo; o restante passa sem ressalva.
   abaixo de 10, mas Semgrep e CodeQL rodam com SARIF no CI e estão
   verdes — a detecção do Scorecard não reconhece o setup atual.
 - **Dependabot:** 0 alertas abertos (verificado 2026-12-07).
-
