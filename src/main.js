@@ -431,7 +431,8 @@ function animate() {
 let layoutCache = null;
 function computeLayoutPositionsCache() {
   if (!layoutCache) {
-    layoutCache = {};
+    // Protótipo nulo: id "__proto__" vira chave normal (ver force3d.js).
+    layoutCache = Object.create(null);
     for (const [id, mesh] of nodeMeshes) layoutCache[id] = mesh.position;
   }
   return layoutCache;

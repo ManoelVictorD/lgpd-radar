@@ -29,7 +29,16 @@ export const SEVERITY_WEIGHTS = { critical: 4, high: 3, medium: 2, low: 1 };
  * Severidade pesa mais, impacto em seguida; esforço alto reduz a prioridade.
  * Fórmula documentada — mudar aqui exige atualizar os testes e o README.
  */
-export function priorityScore(finding) {
+function asRecord(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value) ? value : {};
+}
+
+function asArray(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+export function priorityScore(findingInput) {
+  const finding = asRecord(findingInput);
   // Guarda por propriedade PRÓPRIA: SEVERITY_WEIGHTS['__proto__'] /
   // ['constructor'] / ['toString'] devolveriam valores herdados (objeto
   // ou função) pelo `??`, e o peso viraria NaN silencioso. Sem a guarda,
@@ -50,13 +59,20 @@ function clampInt(value, min, max) {
 
 /** Ordena achados do mais urgente para o menos urgente (estável, por id). */
 export function rankFindings(findings) {
-  return [...findings]
-    .map((finding) => ({ ...finding, priority: priorityScore(finding) }))
-    .sort((a, b) => b.priority - a.priority || a.id.localeCompare(b.id));
+  return asArray(findings)
+    .map((finding) => ({ ...asRecord(finding), priority: priorityScore(finding) }))
+    .sort(
+      (a, b) =>
+        b.priority - a.priority ||
+        String(a.id ?? '').localeCompare(String(b.id ?? '')),
+    );
 }
 
 /** Risco geral do cenário: média ponderada pelo nº de achados do nó. */
-export function overallRisk(nodes, findings) {
+export function overallRisk(nodesInput, findings) {
+  const nodes = asArray(nodesInput).filter(
+    (node) => typeof node === 'object' && node !== null,
+  );
   if (!nodes.length) return 0;
   const findingsByNode = countFindingsByNode(findings);
   let weighted = 0;
@@ -74,8 +90,10 @@ export function countFindingsByNode(findings) {
   // chave normal — num objeto comum a atribuição some em silêncio (o
   // achado desaparece da contagem) ou, com objeto, poluiria o protótipo.
   const counts = Object.create(null);
-  for (const finding of findings) {
-    counts[finding.nodeId] = (counts[finding.nodeId] ?? 0) + 1;
+  for (const finding of asArray(findings)) {
+    const nodeId = asRecord(finding).nodeId;
+    if (typeof nodeId !== 'string') continue;
+    counts[nodeId] = (counts[nodeId] ?? 0) + 1;
   }
   return counts;
 }
@@ -83,8 +101,8 @@ export function countFindingsByNode(findings) {
 /** Distribuição de nós por faixa de severidade. */
 export function riskDistribution(nodes) {
   const dist = { low: 0, medium: 0, high: 0, critical: 0 };
-  for (const node of nodes) {
-    dist[severityForRisk(node.risk).key] += 1;
+  for (const node of asArray(nodes)) {
+    dist[severityForRisk(asRecord(node).risk).key] += 1;
   }
   return dist;
 }
@@ -94,17 +112,23 @@ export function findingsByArticle(findings) {
   // Mesmo motivo de countFindingsByNode: objeto de protótipo nulo para
   // que um artigo `__proto__` seja contado como chave normal.
   const counts = Object.create(null);
-  for (const finding of findings) {
-    counts[finding.article] = (counts[finding.article] ?? 0) + 1;
+  for (const finding of asArray(findings)) {
+    const article = asRecord(finding).article;
+    if (typeof article !== 'string') continue;
+    counts[article] = (counts[article] ?? 0) + 1;
   }
   return counts;
 }
 
 /** Resumo em linguagem simples para o cabeçalho do painel. */
-export function riskSummary(nodes, findings) {
+export function riskSummary(nodesInput, findingsInput) {
+  const nodes = asArray(nodesInput);
+  const findings = asArray(findingsInput);
   const overall = overallRisk(nodes, findings);
   const band = severityForRisk(overall);
-  const criticalNodes = nodes.filter((n) => clampRisk(n.risk) >= 80).length;
+  const criticalNodes = nodes.filter(
+    (n) => clampRisk(asRecord(n).risk) >= 80,
+  ).length;
   return {
     overall,
     band: band.label,

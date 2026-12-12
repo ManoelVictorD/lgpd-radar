@@ -19,13 +19,32 @@ export const LAYOUT = {
  * Calcula o layout. `seed` opcional: quando informado, as posições
  * iniciais são determinísticas (útil para testes e depuração).
  */
-export function computeLayout(nodes, edges, { ticks = LAYOUT.ticks, seed = null } = {}) {
+function safeRisk(value) {
+  return typeof value === 'number' && Number.isFinite(value)
+    ? Math.max(0, Math.min(100, value))
+    : 50;
+}
+
+export function computeLayout(nodesInput, edgesInput, { ticks = LAYOUT.ticks, seed = null } = {}) {
+  const nodes = (Array.isArray(nodesInput) ? nodesInput : []).filter(
+    (node) => typeof node === 'object' && node !== null && typeof node.id === 'string',
+  );
+  const edges = (Array.isArray(edgesInput) ? edgesInput : []).filter(
+    (edge) =>
+      typeof edge === 'object' && edge !== null &&
+      nodes.some((node) => node.id === edge.source) &&
+      nodes.some((node) => node.id === edge.target),
+  );
+  const safeTicks =
+    typeof ticks === 'number' && Number.isFinite(ticks)
+      ? Math.max(0, Math.min(1000, Math.floor(ticks)))
+      : LAYOUT.ticks;
   const simNodes = nodes.map((node, i) => {
     const angle = seed === null ? Math.random() * Math.PI * 2 : (i * 2.39996) % (Math.PI * 2);
-    const radius = LAYOUT.orbitRadius(node.risk ?? 50);
+    const radius = LAYOUT.orbitRadius(safeRisk(node.risk));
     return {
       id: node.id,
-      risk: node.risk ?? 50,
+      risk: safeRisk(node.risk),
       x: Math.cos(angle) * radius,
       y: (seed === null ? Math.random() - 0.5 : Math.sin(i * 1.7)) * 60,
       z: Math.sin(angle) * radius,
@@ -42,9 +61,11 @@ export function computeLayout(nodes, edges, { ticks = LAYOUT.ticks, seed = null 
     .force('z', forceZ(0).strength(0.04))
     .stop();
 
-  for (let i = 0; i < ticks; i += 1) simulation.tick();
+  for (let i = 0; i < safeTicks; i += 1) simulation.tick();
 
-  const positions = {};
+  // Protótipo nulo: um nó com id "__proto__" precisa virar chave
+  // normal, não sumir nem poluir Object.prototype.
+  const positions = Object.create(null);
   for (const node of simNodes) {
     positions[node.id] = {
       x: finite(node.x),
@@ -61,5 +82,7 @@ function finite(value) {
 
 /** Distância euclidiana entre dois nós no layout (para testes). */
 export function distance(a, b) {
-  return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  const pa = typeof a === 'object' && a !== null ? a : {};
+  const pb = typeof b === 'object' && b !== null ? b : {};
+  return Math.hypot(finite(pa.x) - finite(pb.x), finite(pa.y) - finite(pb.y), finite(pa.z) - finite(pb.z));
 }

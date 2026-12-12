@@ -29,6 +29,7 @@ function finding(parcial = {}) {
     title: 'Achado teste',
     article: 'Art. 7º',
     action: 'Corrigir.',
+    articleText: 'Texto do artigo de teste.',
     impact: 3,
     effort: 2,
     ...parcial,
@@ -41,6 +42,7 @@ function node(parcial = {}) {
     label: 'Sistema teste',
     category: 'interno',
     owner: 'TI',
+    description: 'Sistema de teste.',
     risk: 50,
     personalData: ['CPF'],
     ...parcial,
@@ -50,7 +52,7 @@ function node(parcial = {}) {
 function scenarioValido() {
   return {
     nodes: [node(), node({ id: 'n2', label: 'Outro', risk: 20 })],
-    edges: [{ source: 'n1', target: 'n2' }],
+    edges: [{ source: 'n1', target: 'n2', data: 'dados de teste', volume: 'diário' }],
     findings: [finding()],
   };
 }
@@ -171,5 +173,75 @@ describe('vetores 7–10: cenário malformado (validateScenario)', () => {
 
   it('cenário válido passa (controle positivo)', () => {
     expect(validateScenario(scenarioValido())).toEqual([]);
+  });
+});
+
+describe('regressão auditoria 12/12 frente 3 grupo C', () => {
+  it('validateScenario nunca lança com elementos nulos e rejeita cada um', () => {
+    for (const campo of ['nodes', 'edges', 'findings']) {
+      const c = scenarioValido();
+      c[campo] = [...c[campo], null];
+      expect(() => validateScenario(c)).not.toThrow();
+      expect(validateScenario(c).length).toBeGreaterThan(0);
+    }
+    const c = scenarioValido();
+    c.nodes = [...c.nodes, 'texto', 42];
+    expect(validateScenario(c).length).toBeGreaterThan(0);
+  });
+
+  it('NaN em risco/impacto/esforço é rejeitado (não passa como válido)', () => {
+    const c1 = scenarioValido();
+    c1.nodes[0].risk = Number.NaN;
+    expect(validateScenario(c1).join(' ')).toMatch(/risco fora/);
+    const c2 = scenarioValido();
+    c2.findings[0].impact = Number.NaN;
+    expect(validateScenario(c2).join(' ')).toMatch(/impacto fora/);
+    const c3 = scenarioValido();
+    c3.findings[0].effort = Number.POSITIVE_INFINITY;
+    expect(validateScenario(c3).join(' ')).toMatch(/esforço fora/);
+  });
+
+  it('campos renderizados ausentes ou de tipo errado são rejeitados', () => {
+    const c = scenarioValido();
+    delete c.nodes[0].category;
+    delete c.nodes[0].owner;
+    delete c.nodes[0].description;
+    c.nodes[0].label = 123;
+    c.nodes[0].personalData = [123, null];
+    delete c.findings[0].articleText;
+    delete c.edges[0].data;
+    delete c.edges[0].volume;
+    const erros = validateScenario(c).join(' ');
+    expect(erros).toMatch(/categoria/);
+    expect(erros).toMatch(/responsável/);
+    expect(erros).toMatch(/descrição/);
+    expect(erros).toMatch(/dados pessoais/);
+    expect(erros).toMatch(/texto do artigo/);
+    expect(erros).toMatch(/volume/);
+  });
+
+  it('funções de risco não lançam com nulos nem ids não-texto', () => {
+    expect(Number.isFinite(priorityScore(null))).toBe(true);
+    expect(() =>
+      rankFindings([
+        { severity: 'high', impact: 3, effort: 2 },
+        { id: 2, severity: 'high', impact: 3, effort: 2 },
+        null,
+      ]),
+    ).not.toThrow();
+    expect(rankFindings(null)).toEqual([]);
+    expect(overallRisk([null, node()], [null])).toBe(50);
+    expect(countFindingsByNode([null, { nodeId: '__proto__' }])['__proto__']).toBe(1);
+  });
+
+  it('layout com id __proto__ e risco NaN devolve posição própria finita', () => {
+    const positions = computeLayout(
+      [node({ id: '__proto__', risk: Number.NaN }), null],
+      [null, { source: '__proto__', target: 'fantasma' }],
+      { seed: 1, ticks: Number.POSITIVE_INFINITY },
+    );
+    expect(Object.prototype.hasOwnProperty.call(positions, '__proto__')).toBe(true);
+    expect(Number.isFinite(positions['__proto__'].x)).toBe(true);
+    expect({}.polluted).toBeUndefined();
   });
 });
