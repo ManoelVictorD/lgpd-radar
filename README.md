@@ -74,7 +74,7 @@ Detalhes em [`docs/architecture.md`](docs/architecture.md).
 - CSP restritiva (`default-src 'self'`); nenhum `innerHTML` com dados do JSON.
 - Gitleaks (histórico completo) + Dependabot + `npm audit` em CI.
 - Nenhum dado pessoal real — cenário 100% fictício. Ver [`SECURITY.md`](SECURITY.md).
-- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Limites honestos
 
