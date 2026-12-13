@@ -110,4 +110,4 @@ ressalva documentada abaixo; o restante passa sem ressalva.
 
 ## Canary token (A49)
 
-- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL (nunca credencial). A mesma URL está no README; não acessar para "testar" — o acesso é o próprio alerta.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/terms/tags/about/ymd82qjz7w2ztupy4kpc5vmm3/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL (nunca credencial). A mesma URL está no README; não acessar para "testar" — o acesso é o próprio alerta.
