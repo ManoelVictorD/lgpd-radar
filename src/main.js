@@ -57,8 +57,12 @@ async function main() {
 
   const errors = validateScenario(scenario);
   if (errors.length) {
-    $('resumo-texto').textContent = `Cenário inválido: ${errors[0]}`;
-    console.error('Erros de validação do cenário:', errors);
+    // A39: erro só na UI — console do navegador totalmente silencioso,
+    // inclusive no caminho de cenário inválido (sem log no navegador).
+    $('resumo-texto').textContent =
+      errors.length > 1
+        ? `Cenário inválido: ${errors[0]} (+${errors.length - 1} erro(s) de validação)`
+        : `Cenário inválido: ${errors[0]}`;
     return;
   }
 

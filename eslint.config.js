@@ -24,7 +24,9 @@ export default [
     },
     rules: {
       'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      // A39/A69: zero mensagens no console do navegador — sem exceção
+      // para warn/error no código do app (scripts Node têm override abaixo).
+      'no-console': 'error',
     },
   },
   {
