@@ -23,6 +23,17 @@ import {
 } from './lib/risk.js';
 import './styles.css';
 
+// Frame-buster (A7, auditoria 15/12/2026): a CSP via meta não leva
+// frame-ancestors e o Pages não permite header — sem isto qualquer
+// site emoldura a página. Não lança erro (console silencioso, A39).
+if (window.top !== window.self) {
+  try {
+    window.top.location = window.self.location.href;
+  } catch {
+    document.documentElement.textContent = '';
+  }
+}
+
 const SCENARIO_URL = './data/scenario.json';
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

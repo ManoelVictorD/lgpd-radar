@@ -26,3 +26,11 @@ describe('A39 — console do navegador silencioso (regressão A69)', () => {
     }
   });
 });
+
+describe('A7 — frame-buster (regressão auditoria 15/12/2026)', () => {
+  it('src/main.js tem frame-buster sem lançar erro', () => {
+    const texto = readFileSync(new URL('../src/main.js', import.meta.url), 'utf-8');
+    expect(texto).toMatch(/window\.top !== window\.self/);
+    expect(texto).not.toMatch(/throw new Error\(['"]embutido/);
+  });
+});

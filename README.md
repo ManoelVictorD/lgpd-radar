@@ -36,13 +36,13 @@ O cenário é **100% sintético e fictício** — uma empresa inventada ("Comerc
 ```bash
 git clone https://github.com/ManoelVictorD/lgpd-radar.git
 cd lgpd-radar
-npm install
+npm ci
 npm test        # testes (Vitest)
 npm run dev     # abre em http://localhost:5173
 npm run build   # gera dist/ (o que vai para o GitHub Pages)
 ```
 
-Requisitos: Node.js 20+.
+Requisitos: Node.js ≥ 24.24.0.
 
 ## O método (4 passos)
 
