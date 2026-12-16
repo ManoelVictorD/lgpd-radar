@@ -122,7 +122,7 @@ function findingsForNode(id) {
 
 function renderRanking() {
   const list = $('ranking');
-  list.innerHTML = '';
+  list.replaceChildren();
   const ranked = rankFindings(scenario.findings);
   ranked.forEach((finding, index) => {
     const li = document.createElement('li');
@@ -147,7 +147,7 @@ function renderRanking() {
 
 function renderTables() {
   const tbodySystems = document.querySelector('#tabela-sistemas tbody');
-  tbodySystems.innerHTML = '';
+  tbodySystems.replaceChildren();
   const sorted = [...scenario.nodes].sort((a, b) => b.risk - a.risk);
   for (const node of sorted) {
     const tr = document.createElement('tr');
@@ -166,7 +166,7 @@ function renderTables() {
   }
 
   const tbodyFindings = document.querySelector('#tabela-achados tbody');
-  tbodyFindings.innerHTML = '';
+  tbodyFindings.replaceChildren();
   rankFindings(scenario.findings).forEach((finding, index) => {
     const tr = document.createElement('tr');
     const band = { critical: 'Crítico', high: 'Alto', medium: 'Médio', low: 'Baixo' }[finding.severity];
@@ -483,7 +483,7 @@ function selectNode(id, { scrollToGalaxy = false } = {}) {
 
 function renderDetail(node) {
   const panel = $('detalhe');
-  panel.innerHTML = '';
+  panel.replaceChildren();
   const band = severityForRisk(node.risk);
   const counts = countFindingsByNode(scenario.findings);
 

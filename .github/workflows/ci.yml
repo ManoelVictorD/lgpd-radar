@@ -28,7 +28,7 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Testes
-        run: npm test
+        run: npm run test:coverage
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
       - name: Build

@@ -5,6 +5,10 @@
  * Testado em `tests/data.test.js`.
  */
 
+// Frescor (elevação 16/12/2026): revisão do cenário sintético e
+// dos artigos conhecidos; teste falha após 180 dias sem revisão.
+export const CENARIO_ATUALIZADO_EM = '2026-12-16';
+
 export const KNOWN_ARTICLES = [
   'Art. 5º',
   'Art. 6º',
