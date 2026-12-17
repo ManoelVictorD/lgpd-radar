@@ -17,6 +17,9 @@
     "eslint": "^10.16.0",
     "fast-check": "^4.11.0",
     "jsdom": "27.4.0",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
@@ -34,7 +37,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:mutation": "stryker run"
+    "test:mutation": "stryker run",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "test:qa-visual": "node scripts/qa-visual.mjs"
   },
   "type": "module",
   "version": "1.0.0",

@@ -62,11 +62,13 @@ async function main() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     scenario = await response.json();
   } catch (error) {
-    $('resumo-texto').textContent = `Não foi possível carregar o cenário (${error.message}). Verifique se o site está sendo servido por HTTP.`;
+    $('resumo').removeAttribute('aria-busy');
+    $('resumo-texto').textContent = `Erro ao carregar o cenário (${error.message}). Verifique se o site está sendo servido por HTTP e recarregue a página.`;
     return;
   }
 
   const errors = validateScenario(scenario);
+  $('resumo').removeAttribute('aria-busy');
   if (errors.length) {
     // A39: erro só na UI — console do navegador totalmente silencioso,
     // inclusive no caminho de cenário inválido (sem log no navegador).
@@ -454,12 +456,16 @@ function computeLayoutPositionsCache() {
 }
 
 function applyFilters() {
+  let visiveis = 0;
   for (const [id, mesh] of nodeMeshes) {
     const node = nodeById(id);
     const categoryOk = !categoryFilter || node.category === categoryFilter;
     const severityOk = !showOnlyHigh || node.risk >= 60;
     mesh.visible = categoryOk && severityOk;
+    if (mesh.visible) visiveis += 1;
   }
+  // Estado vazio (A95): filtro sem sistemas orienta limpar o filtro.
+  $('galaxia-vazio').hidden = visiveis > 0;
   // Linhas: esconde a aresta se um dos extremos estiver oculto.
   // (As LineSegments são um único objeto; recriar por filtro seria custoso,
   // então o filtro vale para os nós e para a lista — as linhas permanecem.)

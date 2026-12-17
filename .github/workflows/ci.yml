@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Typecheck (tsc checkJs, A107)
+        run: npm run typecheck
       - name: Testes
         run: npm run test:coverage
       - name: Auditoria de dependências
@@ -231,6 +233,10 @@ jobs:
           done
           curl -fsS -o /dev/null http://127.0.0.1:4173/
           node scripts/console-check.mjs --url http://127.0.0.1:4173/
+      - name: QA visual 3 viewports + axe + baseline + console zero + estados (A94-A96)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/qa-visual.mjs
 
   zizmor:
     name: Zizmor (auditoria dos workflows)

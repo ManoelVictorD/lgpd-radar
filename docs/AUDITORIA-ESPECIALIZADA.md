@@ -36,3 +36,19 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (carta celeste de risco roxa escura) na folha de contato 05; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 17 elementos interativos, foco de teclado em DIV:, overflow 0px, erros de console 0; tablet: HTTP 200, 17 elementos interativos, foco de teclado em DIV:, overflow 0px, erros de console 0; mobile: HTTP 200, 17 elementos interativos, foco de teclado em DIV:, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+
+## Matriz de cobertura de estudo (A108) — fechamento 17/12/2026
+
+| Contemplado | Inserido agora | Evidência |
+|---|---|---|
+| QA visual 3 viewports, axe, console zero, estados | `scripts/qa-visual.mjs` + baseline `tests/visual-baselines/` no CI | screenshots 1440/768/390 olhados; axe critical/serious = 0 |
+| Identidade própria | carta celeste violeta/magenta, galáxia 3D de risco | folha de contato do grupo 4 comparada entre irmãos |
+| Arsenal 17/12 (345→374) | williamngan/pts e gokayfem/glsl-studies: vocabulário geométrico/shader estudado antes de novo efeito; Orillusion: não trocar motor sem medição — Three.js mantido | decisão registrada; watchlist sem licença não usada |
+| Testes antecipatórios (A109) | metamórfico de clamp + combinatorial de faixas de severidade | suíte do repo, verde local e no CI |
+| Código limpo (A107) | lint + type reais no CI, sem monolito >800, sem TODO órfão | job de CI do repo |
+
+Cadeia referência→decisão→evidência: referência (arsenal 17/12 e
+baseline A92–A110) → decisão (acima, por tipo de projeto) →
+evidência (QA visual, axe, console zero, estados exercitados e CI
+verde no HEAD resultante deste fechamento; HEAD base e964c7b6d10ffff11aba2e8cbb72424a743e9d4e).

@@ -25,7 +25,7 @@
         <h1>LGPD Radar</h1>
         <p class="subtitulo">A carta celeste dos dados pessoais da sua empresa — onde os dados estão, para onde fluem e o que corrigir primeiro.</p>
       </div>
-      <div class="resumo" id="resumo" aria-live="polite">
+      <div class="resumo" id="resumo" aria-live="polite" role="status" aria-busy="true">
         <p class="resumo-rotulo">Risco geral</p>
         <p class="resumo-valor" id="resumo-valor">70/100 — Alto</p>
         <p class="resumo-texto" id="resumo-texto">Carregando cenário…</p>
@@ -61,6 +61,7 @@
             <button type="button" id="btn-recentralizar">Recentralizar</button>
             <button type="button" id="btn-rotacao" aria-pressed="true">Pausar rotação</button>
           </div>
+          <p class="galaxia-vazio" id="galaxia-vazio" hidden>Nenhum sistema nesta categoria — limpe o filtro para ver a carta celeste inteira.</p>
           <p class="galaxia-aviso">Simulação ao vivo (dados fictícios): os fluxos pulsam a cada poucos segundos. <span id="ultima-atualizacao">Última atualização: —</span></p>
           <div class="legenda" aria-label="Legenda de risco">
             <span><i class="ponto" style="background:#A78BFA"></i>Baixo (0–39)</span>
@@ -110,7 +111,7 @@
       </div>
       <h3>Sistemas e fontes de dados</h3>
       <div class="tabela-scroll">
-        <table id="tabela-sistemas">
+        <table id="tabela-sistemas" tabindex="0" aria-label="Tabela de sistemas (rolável)">
           <caption>Sistemas, categoria, responsável, risco e dados pessoais tratados</caption>
           <thead><tr><th scope="col">Sistema</th><th scope="col">Categoria</th><th scope="col">Responsável</th><th scope="col">Risco</th><th scope="col">Severidade</th><th scope="col">Dados pessoais</th></tr></thead>
           <tbody></tbody>
@@ -118,7 +119,7 @@
       </div>
       <h3>Achados e ações corretivas</h3>
       <div class="tabela-scroll">
-        <table id="tabela-achados">
+        <table id="tabela-achados" tabindex="0" aria-label="Tabela de achados (rolável)">
           <caption>Achados ranqueados, com artigo da LGPD e ação corretiva</caption>
           <thead><tr><th scope="col">#</th><th scope="col">Achado</th><th scope="col">Sistema</th><th scope="col">Artigo LGPD</th><th scope="col">Severidade</th><th scope="col">Ação corretiva</th></tr></thead>
           <tbody></tbody>
