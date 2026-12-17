@@ -91,6 +91,7 @@ if (!executablePath) {
 let falhas = 0;
 const checa = (nome, ok, detalhe = "") => {
   console.log(`${ok ? "OK  " : "FALHA"} ${nome}${detalhe ? ` — ${detalhe}` : ""}`);
+  if (!ok && process.env.GITHUB_ACTIONS) console.log(`::error::qa-visual FALHA ${nome} ${detalhe}`);
   if (!ok) falhas += 1;
 };
 
@@ -233,15 +234,14 @@ try {
     await page.evaluate(() =>
       !document.getElementById("resumo").hasAttribute("aria-busy") &&
       document.getElementById("resumo-texto").textContent.length > 10));
-  const vazio = await page.evaluate(() => {
+  await page.evaluate(() => {
     const sel = document.getElementById("filtro-categoria");
     const opcao = document.createElement("option");
     opcao.value = "categoria-inexistente";
     opcao.textContent = "inexistente";
     sel.appendChild(opcao);
     sel.value = "categoria-inexistente";
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return document.body.textContent;
+    sel.dispatchEvent(new window.Event("change", { bubbles: true }));
   });
   await page.waitForTimeout(400);
   checa("estado vazio (empty): filtro sem sistemas orienta limpar o filtro",
