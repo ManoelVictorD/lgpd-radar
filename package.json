@@ -39,7 +39,9 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "typecheck": "tsc -p tsconfig.typecheck.json",
-    "test:qa-visual": "node scripts/qa-visual.mjs"
+    "test:qa-visual": "node scripts/qa-visual.mjs",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
   },
   "type": "module",
   "version": "1.0.0",
