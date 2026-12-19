@@ -9,7 +9,7 @@ let erros = 0, total = 0;
   // Descritor unico: fstat e leitura no mesmo fd, sem check-then-use por
   // path (js/file-system-race). Fecha antes de recursar.
   const fd = openSync(p, 'r');
-  let diretorio = false;
+  let diretorio;
   try {
     diretorio = fstatSync(fd).isDirectory();
     if (!diretorio && (/\.(mjs|js|cjs|json|md|html|css|yml|yaml)$/.test(n) && !/lock|sbom/i.test(n))) {
