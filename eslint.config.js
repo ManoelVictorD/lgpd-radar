@@ -4,7 +4,7 @@ export default [
   // Ignora globais: objeto só com `ignores` (se misturado com outras
   // chaves, o ESLint não o trata como ignore global e passa a lintar
   // o dist/ gerado pelo build).
-  { ignores: ['dist/**', 'node_modules/**'] },
+  { ignores: ['tests/carga.k6.js', 'dist/**', 'node_modules/**'] },
   js.configs.recommended,
   {
     languageOptions: {
