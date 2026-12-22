@@ -19,7 +19,7 @@
     "jsdom": "27.4.0",
     "playwright-core": "1.66.0",
     "pngjs": "7.0.0",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
