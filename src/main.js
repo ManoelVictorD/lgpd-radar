@@ -21,11 +21,10 @@ import {
   riskSummary,
   severityForRisk,
 } from './lib/risk.js';
+import { MonitorQualidadeAdaptativa, classificaGpuTier, particulasDoTier, perfilQualidadeAdaptativa, pixelRatioDoTier, sondaSinaisGpu } from './lib/gpu-quality.js';
 import './styles.css';
 
-// Frame-buster (A7, auditoria 15/12/2026): a CSP via meta não leva
-// frame-ancestors e o Pages não permite header — sem isto qualquer
-// site emoldura a página. Não lança erro (console silencioso, A39).
+// Frame-buster (A7): CSP via meta nao leva frame-ancestors (A39).
 if (window.top !== window.self) {
   try {
     window.top.location = window.self.location.href;
@@ -70,8 +69,7 @@ async function main() {
   const errors = validateScenario(scenario);
   $('resumo').removeAttribute('aria-busy');
   if (errors.length) {
-    // A39: erro só na UI — console do navegador totalmente silencioso,
-    // inclusive no caminho de cenário inválido (sem log no navegador).
+    // A39: erro so na UI, console silencioso.
     $('resumo-texto').textContent =
       errors.length > 1
         ? `Cenário inválido: ${errors[0]} (+${errors.length - 1} erro(s) de validação)`
@@ -227,9 +225,7 @@ function renderCharts() {
   });
 }
 
-// ---------------------------------------------------------------------------
 // Galáxia 3D
-// ---------------------------------------------------------------------------
 
 let renderer;
 let scene;
@@ -263,13 +259,26 @@ function makeLabelSprite(text) {
   return sprite;
 }
 
+let tierGpu = 'medio', estrelas = null;
+function fallbackSemWebgl(container) {
+  container.dataset.fallbackSemWebgl = 'true';
+  container.dataset.gpuTier = tierGpu;
+  container.textContent = 'Carta celeste 3D indisponivel sem WebGL. Sistemas, fluxos e achados seguem na lista, tabelas e filtros abaixo.';
+}
 function initGalaxy() {
   const container = $('galaxia');
   const { nodes, edges } = scenario;
   const positions = computeLayout(nodes, edges);
-
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  tierGpu = classificaGpuTier(sondaSinaisGpu());
+  container.dataset.gpuTier = tierGpu;
+  if (tierGpu === 'sem-webgl') { fallbackSemWebgl(container); return; }
+  const perfil = perfilQualidadeAdaptativa(tierGpu);
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: perfil.antialias, alpha: false });
+  } catch { fallbackSemWebgl(container); return; }
+  renderer.setPixelRatio(pixelRatioDoTier(perfil, window.devicePixelRatio));
+  renderer.shadowMap.enabled = perfil.sombras;
+  renderer.domElement.addEventListener('webglcontextlost', () => fallbackSemWebgl(container));
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setClearColor(0x1e1b4b, 1);
   container.appendChild(renderer.domElement);
@@ -282,7 +291,7 @@ function initGalaxy() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.autoRotate = autoRotate;
+  controls.autoRotate = autoRotate && perfil.rotacaoAutomatica;
   controls.autoRotateSpeed = 0.5;
   controls.minDistance = 60;
   controls.maxDistance = 600;
@@ -303,7 +312,9 @@ function initGalaxy() {
   }
   const starGeometry = new THREE.BufferGeometry();
   starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  galaxyGroup.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xc4b5fd, size: 1.4, sizeAttenuation: true })));
+  starGeometry.setDrawRange(0, particulasDoTier(starCount, perfil));
+  estrelas = new THREE.Points(starGeometry, new THREE.PointsMaterial({ color: 0xc4b5fd, size: 1.4, sizeAttenuation: true }));
+  galaxyGroup.add(estrelas);
 
   // Núcleo: anéis orbitais discretos (guia visual, sem dado).
   for (const radius of [60, 120, 180]) {
@@ -349,7 +360,7 @@ function initGalaxy() {
     const band = severityForRisk(node.risk);
     const radius = 3 + (node.risk / 100) * 5;
     const mesh = new THREE.Mesh(
-      new THREE.SphereGeometry(radius, 32, 32),
+      new THREE.SphereGeometry(radius, perfil.segmentos, perfil.segmentos),
       new THREE.MeshStandardMaterial({
         color: new THREE.Color(band.color),
         emissive: new THREE.Color(band.color),
@@ -376,10 +387,7 @@ function initGalaxy() {
   violetLight.position.set(0, 40, 0);
   scene.add(violetLight);
 
-  // THREE.Timer (three 0.187): o THREE.Clock está depreciado desde a
-  // r167 e emite aviso no console a cada carregamento — o A39 exige
-  // console totalmente silencioso, então o relógio migra para Timer.
-  // Timer.update() precisa ser chamado a cada frame antes de getElapsed().
+  // THREE.Timer: Clock depreciado avisa no console (A39).
   timer = new THREE.Timer();
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -411,8 +419,20 @@ function initGalaxy() {
   animate();
 }
 
+let monitorGpu = null, ultimoFrameGpu = 0;
 function animate() {
   requestAnimationFrame(animate);
+  const agora = performance.now();
+  monitorGpu ??= new MonitorQualidadeAdaptativa(tierGpu, (tier) => {
+    tierGpu = tier;
+    const novo = perfilQualidadeAdaptativa(tier);
+    renderer.setPixelRatio(pixelRatioDoTier(novo, window.devicePixelRatio));
+    renderer.shadowMap.enabled = novo.sombras;
+    estrelas?.geometry.setDrawRange(0, particulasDoTier(900, novo));
+    controls.autoRotate = autoRotate && novo.rotacaoAutomatica;
+  });
+  monitorGpu.registrarFrame(agora - ultimoFrameGpu);
+  ultimoFrameGpu = agora;
   timer.update();
   const elapsed = timer.getElapsed();
   const positions = flowDots.geometry.attributes.position;
@@ -456,6 +476,7 @@ function computeLayoutPositionsCache() {
 }
 
 function applyFilters() {
+  if (!renderer) return;
   let visiveis = 0;
   for (const [id, mesh] of nodeMeshes) {
     const node = nodeById(id);
@@ -466,9 +487,7 @@ function applyFilters() {
   }
   // Estado vazio (A95): filtro sem sistemas orienta limpar o filtro.
   $('galaxia-vazio').hidden = visiveis > 0;
-  // Linhas: esconde a aresta se um dos extremos estiver oculto.
-  // (As LineSegments são um único objeto; recriar por filtro seria custoso,
-  // então o filtro vale para os nós e para a lista — as linhas permanecem.)
+  // Filtro vale para nos e lista; linhas permanecem.
 }
 
 function selectNode(id, { scrollToGalaxy = false } = {}) {
@@ -556,6 +575,7 @@ function wireControls() {
     applyFilters();
   });
   $('btn-recentralizar').addEventListener('click', () => {
+    if (!camera || !controls) return;
     camera.position.set(0, 90, 260);
     controls.target.set(0, 0, 0);
   });
@@ -564,15 +584,13 @@ function wireControls() {
   rotationButton.setAttribute('aria-pressed', String(autoRotate));
   rotationButton.addEventListener('click', () => {
     autoRotate = !autoRotate;
-    controls.autoRotate = autoRotate;
+    if (controls) controls.autoRotate = autoRotate;
     rotationButton.textContent = autoRotate ? 'Pausar rotação' : 'Retomar rotação';
     rotationButton.setAttribute('aria-pressed', String(autoRotate));
   });
 }
 
-// ---------------------------------------------------------------------------
 // Simulação de fluxo ao vivo (dados fictícios — nunca dados reais)
-// ---------------------------------------------------------------------------
 
 function startLiveFeed() {
   const feed = $('feed');
