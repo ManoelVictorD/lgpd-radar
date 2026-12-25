@@ -17,3 +17,91 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
   (ver PRIVACY.md quando aplicável).
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## ESP-01 Produto: feature toggles com ciclo de vida (2026-12-25)
+
+Nenhum toggle de experimento ativo hoje, sem hipótese de experimento ligada e sem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar. Experimento só liga com hipótese e métrica de guarda escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
+
+Toggle candidato nomeado: achado sintético novo no cenário, tipo release, dono mantenedor, remoção após entrar com artigo e ação conferidos, teste nos dois estados (cenário anterior e novo). Kill switch de operação: retirar o achado se o artigo citado mudar.
+
+## ESP-01 Produto: árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): leituras de risco por sistema, fluxo e achado com o que corrigir primeiro entendido, definição registrada sem telemetria coletada hoje e medição apenas local quando houver.
+
+Oportunidades a partir da dor real:
+- PME recebe PDF de diagnóstico LGPD uma vez, guarda na gaveta e esquece
+- ninguém sabe onde os dados pessoais estão nem para onde fluem
+- risco invisível no dia a dia só aparece quando a ANPD ou o cliente cobra
+- ferramenta de GRC cara e complexa demais para PME sem DPO nem time de privacidade
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| galáxia 3D navegável de sistemas, fluxos e achados, com lista ranqueada do que corrigir primeiro e tabelas em texto | adotada | transforma diagnóstico esquecido em objeto que o gestor usa |
+| relatório em PDF e planilha como entrega única | descartada | é justamente o formato que vai para a gaveta |
+| plataforma GRC completa com cadastro de dados reais | descartada por enquanto | custo e complexidade fora do alcance da PME alvo |
+| mapa estático de sistemas sem achado nem artigo | descartada | mostra onde está o dado, mas não o que corrigir primeiro |
+
+Hipótese: ver risco como galáxia navegável, com lista ranqueada, faz o gestor começar pela correção certa. Teste de suposição: gestor de exemplo abre o cenário sintético e diz o primeiro item a corrigir e por quê; limiar hipotético de citar o topo da lista sem ajuda. Sem amostra coletada.
+
+## ESP-01 Produto: Kano (hipótese, sem amostra)
+
+Classificação hipotética de produto, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade da classe obrigatória incompleta reprova o lançamento; item das classes indiferente e reversa só permanece ou é recusado com a justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| cenário sintético e fictício declarado, nenhum dado real | obrigatória | exemplo não pode parecer diagnóstico de empresa real |
+| achado com artigo da LGPD e ação corretiva ao clicar no nó | obrigatória | risco sem ação não muda decisão |
+| lista ranqueada do que corrigir primeiro | desempenho | ordem clara gera correção mais rápida |
+| fluxos de dados entre sistemas visíveis como linhas | desempenho | mais fluxo enxergado, menos vazamento esquecido |
+| galáxia 3D navegável com cor e tamanho por risco | atrativa | o gestor explora em vez de arquivar |
+| tabelas em texto com todo o conteúdo do 3D | atrativa | leitor de tela e leitura rápida sem depender do 3D |
+| zoom e órbita com mouse | indiferente | navegação esperada; mantida sem virar o produto |
+| empresa fictícia com nome e porte declarados | indiferente | contexto do exemplo; justificado como sintético |
+| coleta de dados reais da PME dentro da demo | reversa | criaria risco novo para mostrar risco; recusada |
+| nota única de conformidade sem achado nem artigo | reversa | esconderia o que corrigir; recusada |
+
+## ESP-01 Produto: CD3 (custo de atraso dividido pela duração)
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão, com recálculo quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| roteiro guiado do primeiro achado ao topo da lista | 9 | 1 | 9,00 |
+| aviso reforçado de cenário fictício na abertura | 8 | 1 | 8,00 |
+| exportação da lista ranqueada em texto | 5 | 1 | 5,00 |
+| novos achados sintéticos por artigo da LGPD | 7 | 2 | 3,50 |
+| filtro de achados por sistema e por fluxo | 6 | 2 | 3,00 |
+
+## ESP-01 Produto: pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão, agrupadas e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
+
+- Causa: gestor trata o cenário fictício como diagnóstico da própria empresa. Resposta: mitigação: sintético e fictício declarado na abertura e nas tabelas; dono: mantenedor.
+- Causa: 3D bonito distrai e ninguém lê a lista ranqueada. Resposta: mitigação: lista do que corrigir primeiro fora do 3D, em texto; dono: mantenedor.
+- Causa: cor e tamanho do risco são lidos sem legenda e o achado grave passa. Resposta: mitigação: legenda e tabela em texto com o mesmo conteúdo; dono: mantenedor.
+- Causa: artigo citado envelhece com mudança da ANPD. Resposta: sinal precoce: achado com artigo nomeado; decisão: revisar a cada mudança confirmada; dono: mantenedor.
+- Causa: PME espera adequação automática depois de navegar. Resposta: mitigação: ação corretiva por achado, sem promessa de conformidade; dono: mantenedor.
+
+## ESP-01 Produto: mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e por evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro, e a decisão de perseverar, pivotar ou encerrar fica registrada com o resultado do teste quando ele rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
+
+| Suposição | Tipo | Importância | Evidência observável | Teste | Decisão registrada |
+|---|---|---|---|---|---|
+| gestor de PME quer enxergar risco e ordem de correção sem DPO | desejabilidade | alta | sem evidência observável | teste do quadrante importante sem evidência: abrir o cenário e dizer o primeiro item a corrigir | perseverar se citar o topo da lista; pivotar a abertura se não citar |
+| cenário sintético representa sistemas e fluxos típicos de PME | factibilidade | alta | parcial, 15 sistemas, 20 fluxos e 10 achados declarados | revisar o cenário contra diagnósticos típicos anonimizados | perseverar sem coletar dado real |
+| demo gratuita sustenta manutenção sem receita | viabilidade | média | sem evidência observável | medir esforço de atualizar achados por artigo | perseverar enquanto couber em uma passada |
+| galáxia 3D aumenta o tempo de exploração contra tabela só | desejabilidade | média | sem evidência observável | teste de leitura comparando 3D e tabelas | pivotar o destaque para a lista se o 3D não ajudar |
+
+## ESP-01 Produto: mapa de impacto
+
+Objetivo mensurável: todo achado com artigo e ação corretiva, lista ranqueada presente e cenário fictício declarado, conferido na galáxia e nas tabelas em texto. Sem entrega órfã de objetivo, ator e impacto. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
+
+| Ator | Impacto (mudança de comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| dono ou gestor da PME | começa a correção pelo topo da lista em vez de arquivar o diagnóstico | galáxia navegável com lista ranqueada | suposição testável: ele diz o primeiro item a corrigir sem ajuda |
+| consultor de adequação | mostra risco em objeto navegável na reunião, não em PDF esquecido | nó clicável com achado, artigo e ação | suposição testável: cada nó abre o achado correspondente |
+| mantenedor | atualiza achados sintéticos quando a norma muda | cenário versionado com artigo por achado | suposição testável: nenhum achado fica sem artigo |
+| cliente ou parceiro que cobra adequação | vê ordem de correção declarada, sem promessa de conformidade | lista do que corrigir primeiro em texto | suposição testável: a lista não promete nota de conformidade |

@@ -94,3 +94,18 @@ critério seria NÃO PASSA do próprio especialista.
 Arsenal 17/12 aplicado a este repo: williamngan/pts e gokayfem/glsl-studies: vocabulário geométrico/shader estudado antes de novo efeito; Orillusion: não trocar motor sem medição — Three.js mantido. Watchlist
 edge-ai-for-beginners e Qwen-SVG (sem licença) NÃO são referência
 aprovada e não foram usadas.
+
+## ESP-01 aplicado e verificado em 2026-12-25 (passada das 06:15, grupo E)
+
+ESP-01 produto aplicado e verificado neste commit, filho direto do HEAD
+base `b023aa4f86dd6d6d6d7d558998aae878e8c699be` relido no remoto antes da edição. As sete práticas do
+catálogo ESP-01, incluindo as inserções de 19 a 25/12, estão em
+`docs/PRODUTO.md` com conteúdo específico deste produto: feature toggles
+com ciclo de vida, árvore de oportunidade e solução com North Star
+registrada sem telemetria afirmada, Kano hipotético sem amostra com as
+classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3
+ordenado, pré-mortem com dono, mapeamento de suposições com teste do
+quadrante importante sem evidência e mapa de impacto com ator, impacto,
+entregável e suposição testável. Nenhum número, usuário, métrica ou
+amostra inventado: hipótese registrada como hipótese. Vereditos
+existentes das demais disciplinas preservados sem alteração nesta passada.
