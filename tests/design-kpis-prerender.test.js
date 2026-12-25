@@ -7,7 +7,7 @@ const main = readFileSync(new URL("../src/main.js", import.meta.url), "utf8");
 describe("KPIs pré-renderizados", () => {
   it("sem traço inicial e risco do cenário padrão", () => {
     expect(/id="kpi-[^"]*">—</.test(html)).toBe(false);
-    expect(html).toContain('id="resumo-valor">70/100,  Alto<');
+    expect(html).toContain('id="resumo-valor">70/100, Alto<');
   });
   it("cenário por caminho relativo (sem 404 em subpath)", () => {
     expect(main).toContain("'./data/scenario.json'");

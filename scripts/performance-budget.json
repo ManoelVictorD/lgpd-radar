@@ -1,16 +1,16 @@
 {
-  "budgetBytes": 110087,
-  "measuredBytes": 88069,
+  "budgetBytes": 149797,
+  "measuredBytes": 119837,
   "roots": [
     "src",
     "docs",
     "public"
   ],
   "perRootBytes": {
-    "src": 46091,
-    "docs": 29194,
-    "public": 12784
+    "src": 50959,
+    "docs": 56106,
+    "public": 12772
   },
-  "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16)",
-  "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
+  "method": "soma de bytes de src/docs/web/public existentes na árvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16; remedido em 2026-12-25 após o crescimento intencional da documentação de produto e de especialistas e do código, com docs de 29194 para 56106 bytes, src de 46091 para 50959 bytes e public em 12772 bytes)",
+  "goal": "manter abaixo do budget; elevar somente com nova medição registrada"
 }
