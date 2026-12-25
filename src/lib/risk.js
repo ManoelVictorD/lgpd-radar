@@ -143,6 +143,6 @@ export function riskSummary(nodesInput, findingsInput) {
           ? 'Risco alto: há achados importantes para corrigir nesta semana.'
           : overall >= 40
             ? 'Risco moderado: a base está no caminho, mas há pontos a ajustar.'
-            : 'Risco baixo: cenário sob controle — mantenha a rotina.',
+            : 'Risco baixo: cenário sob controle, mantenha a rotina.',
   };
 }

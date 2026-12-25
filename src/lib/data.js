@@ -87,7 +87,7 @@ export function validateScenario(scenario) {
     if (!isText(node.owner)) errors.push(`nó ${node.id} sem responsável válido`);
     if (!isText(node.description)) errors.push(`nó ${node.id} sem descrição válida`);
     if (typeof node.risk !== 'number' || !Number.isFinite(node.risk) || node.risk < 0 || node.risk > 100) {
-      errors.push(`nó ${node.id} com risco fora de 0–100: ${node.risk}`);
+      errors.push(`nó ${node.id} com risco fora de 0 a 100: ${node.risk}`);
     }
     if (
       !Array.isArray(node.personalData) ||
@@ -141,10 +141,10 @@ export function validateScenario(scenario) {
       errors.push(`achado ${finding.id} sem título ou ação corretiva`);
     }
     if (typeof finding.impact !== 'number' || !Number.isFinite(finding.impact) || finding.impact < 1 || finding.impact > 5) {
-      errors.push(`achado ${finding.id} com impacto fora de 1–5`);
+      errors.push(`achado ${finding.id} com impacto fora de 1 a 5`);
     }
     if (typeof finding.effort !== 'number' || !Number.isFinite(finding.effort) || finding.effort < 1 || finding.effort > 5) {
-      errors.push(`achado ${finding.id} com esforço fora de 1–5`);
+      errors.push(`achado ${finding.id} com esforço fora de 1 a 5`);
     }
   });
 

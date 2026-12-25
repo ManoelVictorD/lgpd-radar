@@ -91,7 +91,7 @@ function renderSummary() {
   const { nodes, findings } = scenario;
   const summary = riskSummary(nodes, findings);
   const valor = $('resumo-valor');
-  valor.textContent = `${summary.overall}/100 — ${summary.band}`;
+  valor.textContent = `${summary.overall}/100, ${summary.band}`;
   valor.style.color = summary.color;
   $('resumo-texto').textContent = summary.headline;
   $('kpi-sistemas').textContent = String(nodes.length);
@@ -516,7 +516,7 @@ function renderDetail(node) {
   const meta = el('p', 'fluxo', `${node.category} · Responsável: ${node.owner} · ${counts[node.id] ?? 0} achado(s)`);
   panel.appendChild(meta);
 
-  const riskLine = el('p', null, `Risco: ${node.risk}/100 — ${band.label}`);
+  const riskLine = el('p', null, `Risco: ${node.risk}/100, ${band.label}`);
   riskLine.style.color = band.color;
   riskLine.style.fontWeight = '700';
   panel.appendChild(riskLine);
@@ -536,14 +536,14 @@ function renderDetail(node) {
   const nodeFindings = findingsForNode(node.id);
   panel.appendChild(el('h3', null, nodeFindings.length ? 'Achados neste sistema' : 'Achados neste sistema'));
   if (!nodeFindings.length) {
-    panel.appendChild(el('p', 'fluxo', 'Nenhum achado registrado neste sistema — mantenha a rotina de revisão.'));
+    panel.appendChild(el('p', 'fluxo', 'Nenhum achado registrado neste sistema, mantenha a rotina de revisão.'));
   }
   for (const finding of nodeFindings) {
     const box = el('div', 'achado');
     const title = el('p');
     title.appendChild(el('strong', null, finding.title));
     box.appendChild(title);
-    const article = el('p', 'artigo', `${finding.article} — ${finding.articleText}`);
+    const article = el('p', 'artigo', `${finding.article}, ${finding.articleText}`);
     box.appendChild(article);
     const action = el('p', null, `Ação: ${finding.action}`);
     box.appendChild(action);

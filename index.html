@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Radar de risco LGPD — galáxia 3D navegável de sistemas, fluxos de dados pessoais e achados de uma PME fictícia. Veja onde está o risco e o que corrigir primeiro." />
+  <meta name="description" content="Radar de risco LGPD: galáxia 3D navegável de sistemas, fluxos de dados pessoais e achados de uma PME fictícia. Veja onde está o risco e o que corrigir primeiro." />
   <meta name="theme-color" content="#1E1B4B" />
   <!-- Favicon próprio (public/favicon.svg): sem ele, todo navegador
        pede /favicon.ico, recebe 404 e registra erro no console (A39). -->
@@ -13,10 +13,10 @@
   <!-- Referrer-Policy via <meta> (honrada pelo navegador). X-Content-Type-Options
        e Permissions-Policy não têm efeito via <meta> e o Pages não permite
        cabeçalhos customizados — limitação registrada. -->
-  <title>LGPD Radar — Observatório de risco de dados pessoais</title>
+  <title>LGPD Radar: Observatório de risco de dados pessoais</title>
 <link rel="stylesheet" href="elevacao-a11y.css">
-<meta property="og:title" content="LGPD Radar — Galáxia de risco de dados pessoais">
-<meta property="og:description" content="Radar de risco LGPD/cibersegurança — galáxia 3D navegável de sistemas, fluxos de dados e achados de uma PME fictícia.">
+<meta property="og:title" content="LGPD Radar: Galáxia de risco de dados pessoais">
+<meta property="og:description" content="Radar de risco LGPD/cibersegurança: galáxia 3D navegável de sistemas, fluxos de dados e achados de uma PME fictícia.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 </head>
@@ -28,11 +28,11 @@
       <div>
         <p class="eyebrow">Observatório de risco LGPD · carta celeste · dados sintéticos</p>
         <h1>LGPD Radar</h1>
-        <p class="subtitulo">A carta celeste dos dados pessoais da sua empresa — onde os dados estão, para onde fluem e o que corrigir primeiro.</p>
+        <p class="subtitulo">A carta celeste dos dados pessoais da sua empresa, onde os dados estão, para onde fluem e o que corrigir primeiro.</p>
       </div>
       <div class="resumo" id="resumo" aria-live="polite" role="status" aria-busy="true">
         <p class="resumo-rotulo">Risco geral</p>
-        <p class="resumo-valor" id="resumo-valor">70/100 — Alto</p>
+        <p class="resumo-valor" id="resumo-valor">70/100, Alto</p>
         <p class="resumo-texto" id="resumo-texto">Carregando cenário…</p>
       </div>
     </div>
@@ -66,18 +66,18 @@
             <button type="button" id="btn-recentralizar">Recentralizar</button>
             <button type="button" id="btn-rotacao" aria-pressed="true">Pausar rotação</button>
           </div>
-          <p class="galaxia-vazio" id="galaxia-vazio" hidden>Nenhum sistema nesta categoria — limpe o filtro para ver a carta celeste inteira.</p>
-          <p class="galaxia-aviso">Simulação ao vivo (dados fictícios): os fluxos pulsam a cada poucos segundos. <span id="ultima-atualizacao">Última atualização: —</span></p>
+          <p class="galaxia-vazio" id="galaxia-vazio" hidden>Nenhum sistema nesta categoria, limpe o filtro para ver a carta celeste inteira.</p>
+          <p class="galaxia-aviso">Simulação ao vivo (dados fictícios): os fluxos pulsam a cada poucos segundos. <span id="ultima-atualizacao">Última atualização: </span></p>
           <div class="legenda" aria-label="Legenda de risco">
-            <span><i class="ponto" style="background:#A78BFA"></i>Baixo (0–39)</span>
-            <span><i class="ponto" style="background:#E879F9"></i>Médio (40–59)</span>
-            <span><i class="ponto" style="background:#C026D3"></i>Alto (60–79)</span>
-            <span><i class="ponto" style="background:#E11D48"></i>Crítico (80–100)</span>
+            <span><i class="ponto" style="background:#A78BFA"></i>Baixo (0 a 39)</span>
+            <span><i class="ponto" style="background:#E879F9"></i>Médio (40 a 59)</span>
+            <span><i class="ponto" style="background:#C026D3"></i>Alto (60 a 79)</span>
+            <span><i class="ponto" style="background:#E11D48"></i>Crítico (80 a 100)</span>
           </div>
         </div>
 
         <aside class="detalhe" id="detalhe" aria-live="polite" aria-label="Detalhe do sistema selecionado">
-          <p class="detalhe-vazio">Clique num nó da galáxia — ou num item da lista ao lado — para ver o achado, o artigo da LGPD e a ação corretiva.</p>
+          <p class="detalhe-vazio">Clique num nó da galáxia, ou num item da lista ao lado, para ver o achado, o artigo da LGPD e a ação corretiva.</p>
         </aside>
       </div>
     </section>
@@ -94,7 +94,7 @@
       <section aria-labelledby="titulo-paineis">
         <div class="secao-cabecalho">
           <h2 id="titulo-paineis">Painéis</h2>
-          <p>Onde o risco se concentra — por severidade e por artigo da LGPD.</p>
+          <p>Onde o risco se concentra, por severidade e por artigo da LGPD.</p>
         </div>
         <div class="grafico" id="grafico-distribuicao" role="img" aria-label="Gráfico de barras: sistemas por faixa de risco"></div>
         <div class="grafico" id="grafico-artigos" role="img" aria-label="Gráfico de barras: achados por artigo da LGPD"></div>
@@ -104,14 +104,14 @@
     <section aria-labelledby="titulo-fluxos">
       <div class="secao-cabecalho">
         <h2 id="titulo-fluxos">Fluxos de dados ao vivo (simulação)</h2>
-        <p>Os fluxos mais recentes entre os sistemas. É uma simulação com os dados fictícios do cenário — mostra o padrão, não dados reais.</p>
+        <p>Os fluxos mais recentes entre os sistemas. É uma simulação com os dados fictícios do cenário, mostra o padrão, não dados reais.</p>
       </div>
       <ul class="feed" id="feed" aria-live="polite"></ul>
     </section>
 
     <section aria-labelledby="titulo-tabelas">
       <div class="secao-cabecalho">
-        <h2 id="titulo-tabelas">Tabelas — alternativa em texto</h2>
+        <h2 id="titulo-tabelas">Tabelas: alternativa em texto</h2>
         <p>Todo o conteúdo da galáxia 3D está aqui em tabelas, para leitores de tela e para quem prefere ler os dados.</p>
       </div>
       <h3>Sistemas e fontes de dados</h3>
@@ -137,18 +137,18 @@
         <h2 id="titulo-metodo">Como ler esta carta celeste</h2>
       </div>
       <ol class="metodo">
-        <li><strong>Mapear</strong> — listar onde os dados pessoais vivem e por onde passam.</li>
-        <li><strong>Medir</strong> — dar uma nota de risco (0–100) a cada sistema, a partir dos achados.</li>
-        <li><strong>Priorizar</strong> — ordenar as correções por severidade, impacto e esforço.</li>
-        <li><strong>Agir</strong> — corrigir do topo da lista para baixo e medir de novo.</li>
+        <li><strong>Mapear</strong>, listar onde os dados pessoais vivem e por onde passam.</li>
+        <li><strong>Medir</strong>, dar uma nota de risco (0 a 100) a cada sistema, a partir dos achados.</li>
+        <li><strong>Priorizar</strong>, ordenar as correções por severidade, impacto e esforço.</li>
+        <li><strong>Agir</strong>, corrigir do topo da lista para baixo e medir de novo.</li>
       </ol>
-      <p class="aviso-legal">Este é um <strong>demonstrativo com dados fictícios</strong>. Não é consultoria jurídica nem diagnóstico da sua empresa. Para um diagnóstico real, procure um profissional de privacidade — a LGPD exige análise caso a caso.</p>
+      <p class="aviso-legal">Este é um <strong>demonstrativo com dados fictícios</strong>. Não é consultoria jurídica nem diagnóstico da sua empresa. Para um diagnóstico real, procure um profissional de privacidade, a LGPD exige análise caso a caso.</p>
     </section>
   </main>
 
   <footer class="rodape">
     <p><strong>LGPD Radar</strong> · Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/lgpd-radar">github.com/ManoelVictorD/lgpd-radar</a></p>
-    <p>Cenário 100% sintético e fictício — nenhum dado real. Código aberto (MIT). Feito com Three.js, D3.js (layout de força) e Apache ECharts.</p>
+    <p>Cenário 100% sintético e fictício, nenhum dado real. Código aberto (MIT). Feito com Three.js, D3.js (layout de força) e Apache ECharts.</p>
   </footer>
 
   <script type="module" src="./src/main.js"></script>
