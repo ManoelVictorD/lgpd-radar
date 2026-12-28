@@ -105,3 +105,32 @@ Objetivo mensurável: todo achado com artigo e ação corretiva, lista ranqueada
 | consultor de adequação | mostra risco em objeto navegável na reunião, não em PDF esquecido | nó clicável com achado, artigo e ação | suposição testável: cada nó abre o achado correspondente |
 | mantenedor | atualiza achados sintéticos quando a norma muda | cenário versionado com artigo por achado | suposição testável: nenhum achado fica sem artigo |
 | cliente ou parceiro que cobra adequação | vê ordem de correção declarada, sem promessa de conformidade | lista do que corrigir primeiro em texto | suposição testável: a lista não promete nota de conformidade |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 28/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: diagnóstico com os sistemas e fluxos da própria empresa no lugar do cenário sintético da Comercial Horizonte Ltda.. Ponto de entrada real na galáxia 3D da demonstração, junto à lista ranqueada do que corrigir primeiro, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: dono de PME que viu o risco no cenário fictício quer enxergar os próprios sistemas, fluxos e achados na mesma galáxia.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso forem a maioria dos cliques e nenhum pedido exigir enviar dado pessoal real para a demonstração; expostos, cliques e pedidos anotados antes de decidir.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 28/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: diagnóstico LGPD navegável da PME, com galáxia de sistemas e fluxos, achado com artigo da lei e ação corretiva ranqueada. Unidade de cobrança declarada: reais por diagnóstico, por empresa de 10 a 200 funcionários. Perfil e tamanho da amostra: dono ou gestor de pequena empresa sem DPO nem time de privacidade, que hoje recebe um PDF e esquece; amostra alvo declarada como estimativa de coleta: 30 respondentes desse perfil, sem amostra coletada até 28/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor por diagnóstico você duvidaria que sistemas, fluxos e achados foram levantados de verdade na sua empresa?
+2. Barato: a partir de que valor o diagnóstico navegável pareceria barato diante do PDF esquecido na gaveta?
+3. Caro: a partir de que valor ele começaria a parecer caro, mas ainda cogitável para saber o que corrigir primeiro?
+4. Caro demais para considerar: acima de que valor você nem cogitaria pagar e deixaria a adequação para quando a ANPD bater?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
