@@ -24,3 +24,11 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Encarregado pelo tratamento, artigo 41 da LGPD, registro de 2026-12-28
+
+O fluxo real desta página é visualização local de cenário de risco: sistemas, fluxos e achados do exemplo publicado são fictícios, e cenário que quem usa montar ou importar fica no navegador, sem envio a servidor do projeto e sem telemetria.
+
+Encarregado indicado para este repositório: o mantenedor do projeto, conta ManoelVictorD no GitHub, no papel de canal de comunicação com titulares e com a ANPD para este produto. Canal real já existente: issue pelos templates do repositório, conforme o SUPPORT.md, sem inventário real, sem nome de titular e sem print com dado da empresa. Falha de segurança segue o canal privado do SECURITY.md.
+
+Apagar os dados locais do navegador encerra o tratamento local; o encarregado não recebe cópia do cenário e não tem o que entregar ou excluir do lado do projeto.
