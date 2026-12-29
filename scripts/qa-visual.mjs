@@ -226,8 +226,13 @@ try {
   await mockApi(page);
 
   const htmlInicial = await (await fetch(url)).text();
+  // Estado carregando = aria-busy no resumo (2026-12-29: o texto
+  // placeholder "Carregando cenário" saiu do HTML porque a troca pela
+  // manchete final quebrava a linha do topo e gerava CLS 0,56; a
+  // manchete nasce pre-renderizada e o aria-busy segue marcando o
+  // carregamento ate o cenario chegar).
   checa("estado carregando (loading) no HTML inicial",
-    htmlInicial.includes("Carregando cenário"));
+    htmlInicial.includes('id="resumo"') && htmlInicial.includes('aria-busy="true"'));
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1500);
   checa("carregando resolvido: resumo do cenário renderizado",
