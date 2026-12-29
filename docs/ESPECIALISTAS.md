@@ -117,3 +117,31 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `cb7cfb174790fc3c83e
 ## Registro da frente B, 2026-12-28, disciplinas ESP-08 a ESP-14
 
 Partindo do HEAD `27f0775f16f68d9456b3d9ae3ce6b8f0e94eb16f` relido no remoto. Na galáxia de risco, a passada entregou três coisas: o documento de construção aprovada da cena 3D com os achados da vez triados (ESP-12, docs/BUILD-CONFIG.md), a indicação do encarregado prevista no artigo 41 a partir do cenário que nunca sai do navegador (ESP-13, PRIVACY.md) e a lista de verificação que prova a prioridade de correção de cada achado (ESP-14). Fora de escopo por superfície inexistente: aplicativo desktop (ESP-08, página web pura), dispositivo ou firmware (ESP-09, cenário de exemplo), servidor para encerrar com drenagem (ESP-10, decisão fundamentada em docs/SLO.md) e destino externo controlado por entrada (ESP-11, busca no código sem achado além do retorno à própria página).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Cena 3D em canvas, sem imagem de conteúdo |
+| ESP-16 título por vista | PASSA | Título descritivo da página conferido |
+| ESP-17 exceção não ignorada | PASSA | Varredura sem captura vazia restante |
+| ESP-18 ambiente documentado | PASSA | .env.example novo, .gitignore já protegia |
+| ESP-19 revisão de dependência | PASSA | Severidade alta acrescentada ao job |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Risco por regra declarada, sem modelo |
+
+A galáxia é desenhada em canvas e os painéis são texto: a busca por
+elemento de imagem, picture e fundo raster na página voltou vazia,
+então imagem responsiva não tem superfície aqui (ESP-15). A página
+única já tinha título que nomeia o observatório de risco de dados
+pessoais, mantido como está (ESP-16). A varredura de captura vazia,
+incluindo scripts de verificação, terminou sem bloco vazio: os que
+existem justificam no lugar, como tentar o próximo nome do navegador
+(ESP-17). Nasceu o .env.example com variáveis de QA, fuzz e raiz de
+teste, sem valor real (ESP-18). O job de revisão de dependência
+existia mas sem o bloqueio por severidade: ganhou fail-on-severity
+high, mantendo pull request apenas e ação fixada por SHA completo
+(ESP-19). O SLO recebeu o critério de chamado da cor errada na cena
+publicada (ESP-20). A classificação de risco segue regra declarada
+sobre dado fictício, sem treino nem inferência, logo sem esquema de
+modelo a validar (ESP-21).
