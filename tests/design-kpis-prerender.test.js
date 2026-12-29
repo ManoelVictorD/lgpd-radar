@@ -9,6 +9,16 @@ describe("KPIs pré-renderizados", () => {
     expect(/id="kpi-[^"]*">—</.test(html)).toBe(false);
     expect(html).toContain('id="resumo-valor">70/100, Alto<');
   });
+  it("manchete do resumo pré-renderizada, sem placeholder curto (CLS 2026-12-29)", () => {
+    // Placeholder "Carregando cenário…" alargava o card ao trocar pela
+    // manchete final e derrubava o resumo para a segunda linha a 1024px
+    // (CLS 0,5572 sob rede lenta). Texto inicial = texto final: troca
+    // idêntica, zero deslocamento, visual final inalterado.
+    expect(html).toContain(
+      'id="resumo-texto">Risco alto: há achados importantes para corrigir nesta semana.<',
+    );
+    expect(html).not.toContain("Carregando cenário");
+  });
   it("cenário por caminho relativo (sem 404 em subpath)", () => {
     expect(main).toContain("'./data/scenario.json'");
   });

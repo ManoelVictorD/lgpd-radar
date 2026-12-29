@@ -33,7 +33,11 @@
       <div class="resumo" id="resumo" aria-live="polite" role="status" aria-busy="true">
         <p class="resumo-rotulo">Risco geral</p>
         <p class="resumo-valor" id="resumo-valor">70/100, Alto</p>
-        <p class="resumo-texto" id="resumo-texto">Carregando cenário…</p>
+        <!-- Manchete do cenário padrão pré-renderizada (como o valor e os
+             KPIs): placeholder curto alargava o card ao trocar pelo texto
+             final e derrubava o resumo para a segunda linha a 1024px,
+             deslocando o main (CLS 0,5572 medido em 2026-12-29). -->
+        <p class="resumo-texto" id="resumo-texto">Risco alto: há achados importantes para corrigir nesta semana.</p>
       </div>
     </div>
   </header>

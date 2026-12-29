@@ -52,3 +52,25 @@ Cadeia referência→decisão→evidência: referência (arsenal 17/12 e
 baseline A92–A110) → decisão (acima, por tipo de projeto) →
 evidência (QA visual, axe, console zero, estados exercitados e CI
 verde no HEAD resultante deste fechamento; HEAD base e964c7b6d10ffff11aba2e8cbb72424a743e9d4e).
+
+## AUD-04 CLS sob rede lenta: correção em 2026-12-29
+
+Medição ao vivo com rede lenta (latência 150 ms, 1,6 Mbps, CPU 4x):
+CLS 0,5572 em 1024x800 e 0,5501 em 1024x768, maior deslocamento
+0,5458 aos 2631 ms com fontes MAIN e DIV.resumo.
+
+Causa confirmada no código e em medição de geometria local a 1024px:
+o placeholder curto "Carregando cenário…" (19 caracteres) mantinha o
+card .resumo com 275px ao lado do título; ao trocar pela manchete
+final de 63 caracteres, o card alargava para 495px, não cabia mais na
+linha do flex (.topo-inner com flex-wrap) e caía para a segunda linha
+(x 733 para 16, y 44 para 212), empurrando o main 169px para baixo.
+Reservar só altura (min-height) não resolveria, porque o deslocamento
+é de largura e de quebra de linha do flex.
+
+Correção: manchete do cenário padrão pré-renderizada no index.html,
+como já eram o valor 70/100 e os KPIs. O texto inicial passa a ser o
+texto final, a troca feita pelo JavaScript vira identidade e o visual
+final fica inalterado em qualquer largura. Regressão em
+tests/design-kpis-prerender.test.js (manchete presente, placeholder
+ausente). design-lint sem valor cru novo (nenhuma mudança de CSS).
