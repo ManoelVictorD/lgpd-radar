@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@fontsource/inter": "^5.2.5",
+    "@fontsource/inter": "^5.3.2",
     "@fontsource/montserrat": "^5.2.5",
     "@fontsource/space-grotesk": "^5.3.1",
     "d3-force-3d": "^3.0.6",
