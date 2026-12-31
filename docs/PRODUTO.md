@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: o prazo nomeado é a janela de entrega declarada da próxima versão do diagnóstico, fechada para a pequena empresa enxergar sistemas, fluxos e achados e decidir a primeira correção sem esperar um projeto de adequação inteiro. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- sistemas e fluxos cadastrados virando achados ranqueados pelo que corrigir primeiro, porque sem ranking a galáxia vira enfeite e ninguém sabe por onde começar.
+- nenhum dado pessoal real exposto na visualização sem necessidade declarada, porque diagnóstico que vaza dado pessoal cria o incidente que promete prevenir.
+- fronteira declarada de que diagnóstico não é conformidade completa, porque prometer conformidade pelo diagnóstico induz a empresa a parar no meio do caminho.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- plano de correção com responsável e prazo por achado, porque transforma achado em tarefa, mas o ranking já orienta a primeira correção.
+- revisão depois das correções para provar o que mudou, porque fecha o ciclo, embora o primeiro diagnóstico já entregue a leitura.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- aviso quando sistema ou fluxo novo entrar no radar, porque mantém o mapa vivo, entra com a contingência.
+- cenário sintético de exemplo para quem ainda não cadastrou nada, porque ajuda a entender o produto antes do cadastro, sem ser o diagnóstico.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- adequação completa executada pelo produto nesta versão: exclusão registrada: executar adequação é serviço com responsável humano, fora da janela.
+- coleta automática de dados dos sistemas da empresa: exclusão registrada: varredura automática pede acesso e análise que esta versão não tem.
+
+Apertou a janela, aviso e cenário de exemplo saem primeiro; ranking de correção, proteção do dado pessoal e fronteira do diagnóstico ficam. Quem cede é o escopo, e reclassificar pede registro nesta seção, nunca acerto de corredor.
