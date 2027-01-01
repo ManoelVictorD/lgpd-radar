@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - coleta automática de dados dos sistemas da empresa: exclusão registrada: varredura automática pede acesso e análise que esta versão não tem.
 
 Apertou a janela, aviso e cenário de exemplo saem primeiro; ranking de correção, proteção do dado pessoal e fronteira do diagnóstico ficam. Quem cede é o escopo, e reclassificar pede registro nesta seção, nunca acerto de corredor.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| exportação da lista ranqueada para a reunião de gestão | 520 | 2 | 90% | 1 | 936 | gestor leva o que corrigir primeiro para a mesa sem abrir a galáxia |
+| cenário sintético de exemplo para quem não cadastrou nada | 700 | 1 | 90% | 1 | 630 | entender a galáxia antes do cadastro reduz abandono na primeira tela |
+| plano de correção com responsável e prazo por achado | 600 | 3 | 80% | 3 | 480 | achado sem dono e prazo volta para a gaveta que o produto combate |
+| revisão depois das correções para provar o que mudou | 450 | 2 | 80% | 2 | 360 | segunda leitura prova correção e revela o que entrou no mapa |
+| aviso quando sistema ou fluxo novo entrar no radar | 380 | 1 | 70% | 2 | 133 | mapa vivo avisa quando a empresa muda, sem esperar o próximo diagnóstico |
+
+Ordenação resultante: 1º exportação da lista ranqueada para a reunião de gestão (936); 2º cenário sintético de exemplo para quem não cadastrou nada (630); 3º plano de correção com responsável e prazo por achado (480); 4º revisão depois das correções para provar o que mudou (360); 5º aviso quando sistema ou fluxo novo entrar no radar (133). Limiar de corte deste ciclo: RICE de pelo menos 420; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Pequena empresa enxergando onde o dado pessoal está, para onde flui e o que corrigir primeiro, sem diagnóstico esquecido na gaveta.
+Resultados-chave: (1) linha de base hoje, galáxia de sistemas, fluxos e achados ranqueados entregue, sem plano de correção com responsável e prazo; meta, plano por achado entregue mantendo a fronteira de que diagnóstico não é conformidade completa. (2) linha de base hoje, cenário de PME fictícia sem dado pessoal real; meta, zero dado pessoal real exposto na visualização em qualquer entrega do ciclo, conferido por teste e revisão do cenário. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e tabelas em texto acompanhando a visualização.
+Sem cliente nem coleta hoje, nenhum KR fala em empresa adequada ou risco reduzido: mede-se leitura entregue e fronteira respeitada.
